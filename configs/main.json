@@ -1,0 +1,11 @@
+{
+  "design": "uniform",
+  "master_seed": 20261207,
+  "namespace": 0,
+  "functions": "all",
+  "sample_sizes": [100, 500, 2000],
+  "noise_levels": [0.25, 1.0],
+  "repetitions": 200,
+  "test_size": 20000,
+  "batch_size": 10
+}
