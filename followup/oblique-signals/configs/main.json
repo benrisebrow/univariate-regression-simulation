@@ -1,0 +1,10 @@
+{
+  "namespace": 5,
+  "master_seed": 20261207,
+  "dimensions": [2, 3, 5],
+  "sample_sizes": [500, 2000],
+  "large_d5_n": 4000,
+  "noise_levels": [0.25, 1.0],
+  "repetitions": 100,
+  "test_size": 20000
+}
