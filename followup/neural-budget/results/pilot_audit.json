@@ -1,0 +1,62 @@
+{
+  "scenarios": 30,
+  "paired_repetitions": 60,
+  "primary_and_baseline_rows": 660,
+  "diagnostic_rows": 120,
+  "original_classical_and_mean_rows_preserved": 540,
+  "recorded_failures": {},
+  "maximum_original_narrow_prefix_mse_error": 0.0,
+  "exact_replays": [
+    {
+      "function": "linear",
+      "n": 100,
+      "sigma": 0.25,
+      "repetition": 0
+    },
+    {
+      "function": "linear",
+      "n": 100,
+      "sigma": 1.0,
+      "repetition": 0
+    },
+    {
+      "function": "linear",
+      "n": 2000,
+      "sigma": 1.0,
+      "repetition": 1
+    },
+    {
+      "function": "blocks",
+      "n": 500,
+      "sigma": 0.25,
+      "repetition": 0
+    },
+    {
+      "function": "blocks",
+      "n": 500,
+      "sigma": 1.0,
+      "repetition": 0
+    },
+    {
+      "function": "weierstrass_050",
+      "n": 2000,
+      "sigma": 0.25,
+      "repetition": 0
+    },
+    {
+      "function": "weierstrass_050",
+      "n": 100,
+      "sigma": 1.0,
+      "repetition": 0
+    },
+    {
+      "function": "weierstrass_050",
+      "n": 2000,
+      "sigma": 1.0,
+      "repetition": 1
+    }
+  ],
+  "original_raw_sha256": "9fbdd4ae0bec7f32244db565b560101c5439f628d6a23882df348ec0f316d0d0",
+  "raw_sha256": "af0a9114a5c3e8cba85dded744037723834052dac1f088167f0034586653b72f",
+  "diagnostic_sha256": "2b5fbd8e6d744173e74810761219bd367babac629003a4765d7bcc656db4ea4f"
+}
