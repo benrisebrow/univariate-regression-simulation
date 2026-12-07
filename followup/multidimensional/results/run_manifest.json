@@ -1,0 +1,100 @@
+{
+  "configuration": {
+    "master_seed": 20261207,
+    "namespace": 3,
+    "shapes": [
+      "linear",
+      "sigmoid",
+      "sine_high",
+      "blocks",
+      "cusp_sharp",
+      "weierstrass_050"
+    ],
+    "dimensions": [
+      2,
+      3,
+      5
+    ],
+    "sample_sizes": [
+      100,
+      500,
+      2000
+    ],
+    "noise_levels": [
+      0.25,
+      1.0
+    ],
+    "repetitions": 100,
+    "test_size": 20000
+  },
+  "model_sources_sha256": {
+    "multidim_run.py": "be0847afb72be7be9054312d19993123b213a8bf25dc28cde3fe38568a96cb55",
+    "multidim_signals.py": "411f8d6322b1f4ea18e6d42a9680346569be89c6b38f9a6e1db77bb5dc2678c1",
+    "multidim_neural.py": "1ac2983301efa1d5dd05da4958383095d67bd043881d3358274f998edba0bc14",
+    "multidim_spline.py": "b681575dfd443079760a3fc0d3a7ba7aeac375a9bb8db9aeec4ac04d7cdf9a19",
+    "multidim_forest.py": "804b8a7201764483692859922ee727d4ad592d2596332a20d0cbd8fe795d1cca",
+    "neural.py": "9c8dc94e8c60d554f07488f55c44a1ed4e0ba0ffe68a97ecc1091345c5821a8b",
+    "methods.py": "226341e2252e162a21de31b4a8f1704cb53c45f4116756745da7ee201b7bbd4d",
+    "functions.py": "b24273aa1ff3f06c7553e7a8982a89d4addad50ec72bebd17a79d5a7ef388b76",
+    "types.py": "8f8b15317c99fd359824199fffb31c4cd8ff578c61b264fba6cb88d298d3adda"
+  },
+  "workers": 4,
+  "elapsed_seconds": 2881.07,
+  "units_in_final_invocation": 1800,
+  "units_total": 1800,
+  "worker_seconds": {
+    "smoothing_spline": 67.43983315894184,
+    "random_forest": 6184.815831110908,
+    "neural_fixed": 5168.0632224079545,
+    "total": 11488.325749557996
+  },
+  "timing_by_cell": {
+    "n100-d2": {
+      "units": 200,
+      "settings_evaluated": 3600,
+      "seconds": 295.0161591250044
+    },
+    "n100-d3": {
+      "units": 200,
+      "settings_evaluated": 3600,
+      "seconds": 327.88468602199373
+    },
+    "n100-d5": {
+      "units": 200,
+      "settings_evaluated": 4400,
+      "seconds": 489.9858523990006
+    },
+    "n500-d2": {
+      "units": 200,
+      "settings_evaluated": 3600,
+      "seconds": 599.0071408459935
+    },
+    "n500-d3": {
+      "units": 200,
+      "settings_evaluated": 3600,
+      "seconds": 723.6287544710076
+    },
+    "n500-d5": {
+      "units": 200,
+      "settings_evaluated": 4400,
+      "seconds": 1188.4810181999937
+    },
+    "n2000-d2": {
+      "units": 200,
+      "settings_evaluated": 3600,
+      "seconds": 1736.030240257006
+    },
+    "n2000-d3": {
+      "units": 200,
+      "settings_evaluated": 3600,
+      "seconds": 2194.127270742005
+    },
+    "n2000-d5": {
+      "units": 200,
+      "settings_evaluated": 4400,
+      "seconds": 3934.1646274959976
+    }
+  },
+  "python": "3.12.14",
+  "platform": "Linux x86_64"
+}

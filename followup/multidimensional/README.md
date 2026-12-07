@@ -6,6 +6,8 @@ The only competitors are a joint thin-plate regression spline, the original fixe
 
 [Text-and-table report](report.pdf) · [Registered protocol](PROTOCOL.md) · [Run audit](results/audit.json)
 
+The forest recorded 242 clear firsts across 348 settings. Padding the fixed signal from two to five dimensions increased mean test MSE by 3.0% for forest, 21.7% for spline, and 60.1% for the neural network. In five dimensions, switching relevance lowered the aggregate mean for all three methods, and the neural error rose specifically in the boundary band.
+
 ## Reproduction
 
 Run these commands from the repository root.
