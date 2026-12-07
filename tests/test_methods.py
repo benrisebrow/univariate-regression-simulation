@@ -13,7 +13,8 @@ from regstudy.methods import (
     forest_step_predictor,
     knn_grid,
 )
-from regstudy.spline import _fit_lambda, _reinsch_parameters, _spline_curve
+from regstudy.design import generate_sample
+from regstudy.spline import SPLINE_LAMBDAS, _candidate_splines, _linear_endpoints, fit_smoothing_spline
 
 
 @pytest.mark.parametrize("name, degree", [("linear", 1), ("quadratic", 2), ("cubic", 3)])
@@ -103,14 +104,14 @@ def test_spline_matches_dense_hat_matrix_and_scipy(lam):
     r += np.diag(h[1:-1] / 6, k=-1) + np.diag(h[1:-1] / 6, k=1)
     hat = np.eye(n) - lam * q @ np.linalg.solve(r + lam * (q.T @ q), q.T)
 
-    score, trace, values, curvature = _fit_lambda(y, *_reinsch_parameters(h, y), lam)
+    (score, trace, spline), = _candidate_splines(x, y, [lam])
     expected = hat @ y
     expected_score = np.mean((y - expected) ** 2) / (1 - np.trace(hat) / n) ** 2
-    assert_allclose(values, expected, atol=1e-9)
+    assert_allclose(spline(x), expected, atol=1e-9)
     assert_allclose(trace, np.trace(hat), atol=1e-9)
     assert_allclose(score, expected_score, atol=1e-9)
 
-    actual = _spline_curve(x, values, curvature)
+    actual = _linear_endpoints(spline, x[0], x[-1])
     scipy_spline = make_smoothing_spline(x, y, lam=lam)
     ref_x = np.linspace(x[0], x[-1], 401)
     assert_allclose(actual(ref_x), scipy_spline(ref_x), rtol=0, atol=1e-8)
@@ -119,6 +120,35 @@ def test_spline_matches_dense_hat_matrix_and_scipy(lam):
         scipy_spline(x[[0, -1]]) + scipy_spline.derivative()(x[[0, -1]]) * (np.array([0.0, 1.0]) - x[[0, -1]]),
         rtol=0, atol=1e-8,
     )
+
+
+@pytest.mark.parametrize(
+    ("function", "n", "sigma", "seed", "lambda_index", "expected_gcv", "expected_edf"),
+    [
+        ("sine_low", 2000, 0.25, 8795649863264102310, 19, 0.06410900197519505, 10.941155328136986),
+        ("staircase", 2000, 0.25, 15131329187689062266, 12, 0.06705549203508479, 75.0404911293026),
+        ("nearly_monotone", 2000, 1.0, 17490980292993084134, 18, 0.9822752512048921, 14.256652638577743),
+        ("cubic", 2000, 1.0, 1798124787814425201, 19, 1.0295223855013456, 10.965334616465784),
+        ("bumps", 500, 0.25, 3779046199620403071, 5, 0.1470742350814961, 286.21618861898736),
+    ],
+)
+def test_spline_gcv_with_nearly_coincident_training_coordinates(
+    function, n, sigma, seed, lambda_index, expected_gcv, expected_edf,
+):
+    x, y = generate_sample("uniform", function, n, sigma, seed)
+    order = np.argsort(x)
+    x, y = x[order], y[order]
+    assert 0 < np.diff(x).min() < 4e-10
+    candidates = list(_candidate_splines(x, y, SPLINE_LAMBDAS[::-1]))
+    edf = np.array([candidate[1] for candidate in candidates])
+    assert np.all((2 < edf) & (edf < len(x))) and np.all(np.diff(edf) > 0)
+
+    fit = fit_smoothing_spline(x, y)
+    assert fit.tuning["lambda"] == SPLINE_LAMBDAS[lambda_index]
+    # Reference GCV and trace came from a separate 65-digit banded solve.
+    assert_allclose(fit.tuning["gcv"], expected_gcv, rtol=0, atol=1e-10)
+    assert_allclose(fit.tuning["effective_df"], expected_edf, rtol=0, atol=1e-7)
+    assert np.isfinite(fit.predict(np.linspace(0.0, 1.0, 1_001))).all()
 
 
 def test_all_classical_methods_predict_at_domain_edges_and_reproduce_tuning():
