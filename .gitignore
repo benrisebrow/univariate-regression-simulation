@@ -7,3 +7,6 @@ __pycache__/
 results/checkpoints/
 results/pilot/
 results/smoke/
+
+followup/neural-budget/results/checkpoints/
+followup/neural-budget/pilot/
