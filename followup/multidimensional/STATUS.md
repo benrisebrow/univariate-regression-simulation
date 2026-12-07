@@ -10,4 +10,6 @@ At the first quarter review, 479 work units and 27,774 method rows had checkpoin
 
 At the midpoint review, 950 work units and 55,092 method rows had checkpointed. Status counts were {'ok': 55092}.
 
-The final 19-page PDF uses prose and tables only. The visual and structural audit found no missing labels, clipped text or images, and all 3,132 printed performance values reconcile with the CSVs. Final clean-archive and remote verification are in progress.
+The final 19-page PDF uses prose and tables only. The visual and structural audit found no missing labels, clipped text or images, and all 3,132 printed performance values reconcile with the CSVs. Publication branch main contains the full data, audit and report.
+
+A clean archive installed the locked environment and passed all 135 tests. Its audit JSON, all aggregate CSV tables and PDF rebuilt byte-for-byte. Resuming found all 1,800 checkpoints and regenerated the same gzip bytes without refitting. Independent direct scikit-learn prediction reproduced 18 forest losses exactly, and a dense penalised solve reproduced the eight largest spline losses within 1.1 × 10⁻¹⁴. The two flagged network tail losses replayed exactly in the locked implementation. A separate dense binary64 Adam calculation also produced high test MSE on both cases (11.17 and 15.60). The saved fits had training MSE below 0.009. All valid large losses remain in the aggregates.
