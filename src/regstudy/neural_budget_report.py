@@ -94,11 +94,14 @@ def _cover(fig, data):
                "comparisons within each scenario.", .378)
     _paragraph(fig, f"On the shared expanded trajectory, early minus fixed stopping averaged "
                f"{_signed(stopping.mean_difference)} MSE (95% CI {_effect_interval(stopping)}).", .305)
+    local = _overall(data["budget_summary"], "wide_long_vs_local_linear")
+    _paragraph(fig, f"Expanded fixed minus local linear averaged {_signed(local.mean_difference)} MSE. "
+               f"Local linear had lower MSE in {local.positive_clear} supported head-to-head scenarios.", .257)
 
-    _label(fig, "How to read the effects", .231)
+    _label(fig, "How to read the effects", .203)
     _paragraph(fig, "Every change is the new procedure minus its named reference on the same test responses. "
                "Negative MSE differences favour the first procedure. The focused contrasts and the new "
-               "primary ranking use separate simultaneous comparison families.", .199)
+               "primary ranking use separate simultaneous comparison families.", .171)
 
 
 def _design(fig, manifest):
@@ -181,15 +184,14 @@ def _factorial(fig, summary):
     _text(fig, RIGHT - .004, .550, "95% CI", size=7.7, color=MUTED, weight="bold", ha="right")
 
     width = _overall(summary, "wide_short_vs_narrow_short")
-    duration = _overall(summary, "wide_long_vs_wide_short")
     _paragraph(fig, f"At the short budget, extra width changed mean MSE by {_signed(width.mean_difference)}. "
-               f"Extending optimisation at width 128 changed it by {_signed(duration.mean_difference)}. "
-               "The grid estimates these effects under the specified width-scaled initialisation.", .154)
+               f"Extra updates at width 24 changed it by {_signed(narrow.mean_difference)}. The grid uses "
+               "the specified width-scaled initialisation.", .154)
     _paragraph(fig, "The marginal intervals average scenarios equally. Per-scenario directional decisions use "
                "the 14-contrast simultaneous intervals in budget_scenarios.csv.", .094, size=8.4)
 
 
-def _training_paths(fig, paths):
+def _training_paths(fig, paths, summary):
     _heading(fig, "Optimisation diagnostics")
     _paragraph(fig, "Both widths ran to update 1,600. These checkpoints show mean training and validation "
                "loss over the same simulated datasets. Independent noisy test MSE governs the prediction "
@@ -228,9 +230,19 @@ def _training_paths(fig, paths):
         rows.append((_level_name(stratum, level), _signed(change.loc[24]), _signed(change.loc[128])))
     _table(fig, ("Setting", "24 hidden units", "128 hidden units"), (.093, .694, .900), rows,
            top=.285, spacing=.032)
-    _paragraph(fig, "This diagnostic averages per-repetition training or validation loss across trajectories. "
-               "The expanded model's fixed checkpoint follows the prescribed horizon regardless of how "
-               "validation loss evolves.", .105, size=8.4)
+    small = paths.loc[paths.stratum.eq("n") & paths.width.eq(128)].copy()
+    small["level"] = small.level.astype(int)
+    if not small.empty:
+        size = small.level.min()
+        wide = small.loc[small.level.eq(size)].sort_values("epoch")
+        best = wide.loc[wide.mean_validation_mse.idxmin()]
+        last = wide.iloc[-1]
+        effect = summary.loc[summary.stratum.eq("n") & summary.level.eq(str(size))
+                             & summary.contrast.eq("wide_long_vs_wide_short")].iloc[0]
+        _paragraph(fig, f"At n = {size}, wide validation MSE reached {_format_number(best.mean_validation_mse, 4)} "
+                   f"at update {best.epoch:,} among the recorded checkpoints and ended at "
+                   f"{_format_number(last.mean_validation_mse, 4)}. Wide long minus wide short test MSE was "
+                   f"{_signed(effect.mean_difference)} (95% CI {_effect_interval(effect)}).", .105, size=8.4)
 
 
 def _stratified(fig, summary):
@@ -314,14 +326,29 @@ def _head_to_head(fig, summary):
     _table(fig, ("Contrast", "Mean Δ", "95% CI", "Relative Δ"), (.093, .481, .740, .901), rows,
            top=.716, spacing=.038)
 
+    spline_by_n = summary.query("contrast == 'wide_long_vs_smoothing_spline' and stratum == 'n'").copy()
+    spline_by_n["level"] = spline_by_n.level.astype(int)
+    spline_by_n = spline_by_n.sort_values("level")
+    if len(spline_by_n) == 3:
+        sizes = [f"{n:,}" for n in spline_by_n.level]
+        differences = [_signed(value) for value in spline_by_n.mean_difference]
+        _paragraph(fig, f"Expanded fixed minus spline was {differences[0]} at n = {sizes[0]}, {differences[1]} "
+                   f"at n = {sizes[1]} and {differences[2]} at n = {sizes[2]}.", .451, size=8.4)
+
     _label(fig, "Scenario decisions with multiplicity control", .411)
     rows = [(label, str(int(row.negative_clear)), str(int(row.positive_clear)), str(int(row.unresolved)))
             for label, row in records]
     _table(fig, ("Contrast", "Neural lower", "Classical lower", "Unresolved"), (.093, .540, .723, .901), rows,
            top=.376, spacing=.036)
-    _paragraph(fig, "Scenario decisions use the 14-contrast family. The first table reports equal-weight "
-               "aggregate 95% intervals, and the second table counts where a direction was supported by a "
-               "whole simultaneous interval in individual scenarios.", .101, size=8.4)
+    spline = _overall(summary, "wide_long_vs_smoothing_spline")
+    if spline.scenarios == 150:
+        _paragraph(fig, f"Large spline losses at n = 100 contribute to the overall mean advantage for expanded "
+                   f"fixed. The 14-contrast intervals favoured the spline in {spline.positive_clear} scenarios "
+                   f"and expanded fixed in {spline.negative_clear}.", .101, size=8.4)
+    else:
+        _paragraph(fig, "Scenario decisions use the 14-contrast family. The first table reports ordinary "
+                   "aggregate 95% intervals. The second counts scenario directions supported by simultaneous "
+                   "intervals.", .101, size=8.4)
 
 
 def _stopping(fig, data, original):
@@ -338,6 +365,11 @@ def _stopping(fig, data, original):
                f"At the larger budget, {stopping.negative_clear} paired scenarios favoured earlier stopping, "
                f"{stopping.positive_clear} favoured the fixed endpoint, and {stopping.unresolved} were unresolved "
                "under the 14-contrast intervals.", .668)
+    noisy = data["budget_summary"].query("stratum == 'sigma' and contrast == @WIDE_STOPPING")
+    if len(noisy) == 2:
+        first, last = noisy.sort_values("level", key=lambda values: values.astype(float)).itertuples(index=False)
+        _paragraph(fig, f"Early minus fixed was {_signed(first.mean_difference)} at {_level_name('sigma', first.level)} "
+                   f"and {_signed(last.mean_difference)} at {_level_name('sigma', last.level)}.", .605, size=8.6)
 
     _label(fig, "Selected early epoch and patience", .570)
     selected = data["neural_checkpoints"].loc[lambda rows: rows.stratum.isin(("overall", "n", "sigma"))]
@@ -372,7 +404,7 @@ def build_budget_report(results, original_results, output):
         ("Follow-up summary", _cover, (data,)),
         ("Study design", _design, (manifest,)),
         ("Factorial comparison", _factorial, (data["budget_summary"],)),
-        ("Training diagnostics", _training_paths, (data["budget_training_paths"],)),
+        ("Training diagnostics", _training_paths, (data["budget_training_paths"], data["budget_summary"])),
         ("Stratified effects", _stratified, (data["budget_summary"],)),
         ("Primary ranking", _rankings, (data["rank_summary"], original["rank_summary"])),
         ("Paired comparison", _head_to_head, (data["budget_summary"],)),
