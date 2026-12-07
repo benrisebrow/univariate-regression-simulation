@@ -4,6 +4,8 @@ This is a fully paired repeat of the original univariate regression experiment. 
 
 [Focused report](report.pdf) · [Full repeat report](repeat-report.pdf) · [Representative fits](representative-fits.pdf) · [Follow-up protocol](PROTOCOL.md) · [Run status](STATUS.md)
 
+Expanded fixed stopping lowered mean test MSE by 12.2%. More updates at the original width explained a larger improvement than more width at the original update count. Local linear regression still had the smallest mean excess MSE, and the spline still had the most clear first-place finishes.
+
 ## Reproduce the follow-up
 
 Run from the repository root with the same locked Python environment as the original study.

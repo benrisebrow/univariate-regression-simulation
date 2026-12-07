@@ -1,0 +1,75 @@
+{
+  "design": {
+    "design": "uniform",
+    "master_seed": 20261207,
+    "namespace": 0,
+    "functions": [
+      "constant",
+      "linear",
+      "quadratic",
+      "cubic",
+      "sigmoid",
+      "sine_low",
+      "sine_high",
+      "bump_interior",
+      "bump_boundary",
+      "staircase",
+      "blocks",
+      "kink",
+      "cusp_sharp",
+      "cusp_mild",
+      "doppler",
+      "heavisine",
+      "bumps",
+      "nearly_monotone",
+      "weierstrass_025",
+      "weierstrass_050",
+      "weierstrass_075",
+      "linear_to_rough",
+      "two_roughness_regimes",
+      "trend_plus_rough",
+      "three_regime"
+    ],
+    "sample_sizes": [
+      100,
+      500,
+      2000
+    ],
+    "noise_levels": [
+      0.25,
+      1.0
+    ],
+    "repetitions": 200,
+    "test_size": 20000,
+    "batch_size": 10
+  },
+  "original_raw_sha256": "9fbdd4ae0bec7f32244db565b560101c5439f628d6a23882df348ec0f316d0d0",
+  "sources_sha256": {
+    "neural_budget_model.py": "6665df131569cb405ea14610a8db667c6c5e40520bb0189496997ce9bbdcd4cf",
+    "neural_budget_run.py": "8da5f08539f5ad45f092ac3fb592a4fc9a921e1b369ec83f7d87ddd53e3fc3c3",
+    "neural.py": "9c8dc94e8c60d554f07488f55c44a1ed4e0ba0ffe68a97ecc1091345c5821a8b",
+    "design.py": "4032a87af3f9871828fc06ba6aa124e1865b58f3111cae29c1482b2da894d1dd",
+    "functions.py": "b24273aa1ff3f06c7553e7a8982a89d4addad50ec72bebd17a79d5a7ef388b76",
+    "simulate.py": "d3b3b373a4df58503cb8a2c094edca385585a8afa516c474093a3f7a93247408",
+    "types.py": "8f8b15317c99fd359824199fffb31c4cd8ff578c61b264fba6cb88d298d3adda"
+  },
+  "neural": {
+    "widths": [
+      24,
+      128
+    ],
+    "epochs": [
+      160,
+      1600
+    ],
+    "expanded_patience": 160
+  },
+  "workers": 4,
+  "elapsed_seconds": 305.889,
+  "batches_replayed_in_final_invocation": 3000,
+  "batches_total": 3000,
+  "scenarios": 150,
+  "repetitions_per_scenario": 200,
+  "python": "3.12.14",
+  "platform": "Linux x86_64"
+}
