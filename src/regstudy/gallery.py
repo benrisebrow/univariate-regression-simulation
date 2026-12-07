@@ -59,7 +59,7 @@ def main():
                 fontsize=10, color="#465969")
     draw_gallery(figure, bounds=(0.095, 0.115, 0.915, 0.835))
     arguments.output.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(arguments.output, dpi=165)
+    figure.savefig(arguments.output, dpi=165, metadata={"CreationDate": None, "ModDate": None})
     plt.close(figure)
 
 
