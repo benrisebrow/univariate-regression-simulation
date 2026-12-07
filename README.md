@@ -10,6 +10,8 @@ The [expanded neural-budget repeat](followup/neural-budget/README.md) uses the s
 
 The [multidimensional follow-up](followup/multidimensional/README.md) compares the spline, forest, and standard network as irrelevant coordinates are added and the relevant coordinates switch across regions. [Text-and-table report](followup/multidimensional/report.pdf)
 
+The [oblique-signal follow-up](followup/oblique-signals/README.md) tests the same three methods on aligned and rotated projections with identical responses. [Text-and-table report](followup/oblique-signals/report.pdf)
+
 ## Install and test
 
 The commands below use a POSIX shell and [uv](https://docs.astral.sh/uv/). The reference run used Linux and CPython 3.12.14. The Python version is in `.python-version` and `uv.lock` pins the transitive environment. Run from the repository root.
