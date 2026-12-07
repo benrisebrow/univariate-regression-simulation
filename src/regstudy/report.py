@@ -18,7 +18,7 @@ from regstudy.design import MAIN_CONFIG, STREAMS, load_config
 from regstudy.functions import FUNCTIONS
 from regstudy.gallery import draw_gallery
 from regstudy.simulate import regenerate_fit
-from regstudy.types import METHOD_LABELS, PRIMARY_METHODS
+from regstudy.types import METHOD_LABELS, NEURAL_METHODS, PRIMARY_METHODS
 
 
 INK = "#152D43"
@@ -133,11 +133,18 @@ def _top_count_sentence(counts, denominator):
     return f"{len(leaders)} methods shared the highest clear-win count (each {highest} of {denominator})."
 
 
-def _cover(fig, data, test_size):
-    _heading(fig, "Prediction in univariate", .861, size=32)
-    _heading(fig, "regression", .805, size=32)
-    _paragraph(fig, "A paired Monte Carlo comparison across smooth, discontinuous, multiscale and "
-               "spatially heterogeneous regression functions.", .745, width=74, size=13)
+def _cover(fig, data, test_size, *, neural_budget=False):
+    if neural_budget:
+        _heading(fig, "Expanded neural budget", .861, size=32)
+        _heading(fig, "in univariate regression", .805, size=32)
+        description = ("A fully paired repeat with 128 hidden units and 1,600 Adam updates, "
+                       "using the original training and test draws.")
+    else:
+        _heading(fig, "Prediction in univariate", .861, size=32)
+        _heading(fig, "regression", .805, size=32)
+        description = ("A paired Monte Carlo comparison across smooth, discontinuous, multiscale and "
+                       "spatially heterogeneous regression functions.")
+    _paragraph(fig, description, .745, width=74, size=13)
 
     performance = data["performance"]
     representatives = data["representative_fits"]
@@ -172,7 +179,7 @@ def _cover(fig, data, test_size):
                "other primary methods in the same scenario.", .213)
 
 
-def _design(fig, performance, tuning_boundaries, test_size):
+def _design(fig, performance, tuning_boundaries, test_size, *, neural_budget=False):
     _heading(fig, "Simulation design")
     _label(fig, "Data and estimand", .833)
     levels_n = ", ".join(str(n) for n in sorted(performance.n.unique()))
@@ -188,9 +195,15 @@ def _design(fig, performance, tuning_boundaries, test_size):
     _paragraph(fig, "Least squares fits degrees 1–3. A fixed 64-tree forest and increasing isotonic regression "
                "use the entire training sample. Shuffled five-fold CV selects kNN neighbourhood size and "
                "local-linear bandwidth. The cubic smoothing spline uses generalized cross-validation.", .626)
-    _paragraph(fig, "Both ReLU predictions come from one 160-epoch Adam trajectory with a 24-unit hidden "
-               "layer, fitted to 80% of training observations. The other 20% selects the early checkpoint. "
-               "The fixed rule uses the final epoch. A training-sample mean is a diagnostic baseline.", .555)
+    if neural_budget:
+        neural_design = ("Both ReLU predictions use one 1,600-step Adam trajectory with a 128-unit hidden layer. "
+                         "The original 80% training split and 20% validation split are reused. The expanded patience "
+                         "is 160 steps. The sample mean is a diagnostic baseline.")
+    else:
+        neural_design = ("Both ReLU predictions come from one 160-epoch Adam trajectory with a 24-unit hidden "
+                         "layer, fitted to 80% of training observations. The other 20% selects the early checkpoint. "
+                         "The fixed rule uses the final epoch. A training-sample mean is a diagnostic baseline.")
+    _paragraph(fig, neural_design, .555)
     _paragraph(fig, "All model decisions use training observations only. The protocol records exact function "
                "definitions, tuning grids, settings and random-number streams.", .484)
 
@@ -224,7 +237,10 @@ def _gallery(fig):
                "combine deliberately joined regions or superpose a smooth trend and a rough component.", .098)
 
 
-def _figure_rows(representatives, config):
+def _figure_rows(representatives, config, *, neural_budget=False):
+    if neural_budget:
+        from regstudy.neural_budget_run import regenerate_budget_fit
+
     curves = {}
     for slug, rows in representatives.groupby("function", sort=False):
         function = FUNCTIONS[slug]
@@ -235,7 +251,11 @@ def _figure_rows(representatives, config):
             fit_options = {"config": config}
             if all(hasattr(row, f"{stream}_seed") for stream in STREAMS):
                 fit_options["seeds"] = {stream: int(getattr(row, f"{stream}_seed")) for stream in STREAMS}
-            fit = regenerate_fit(slug, row.n, row.sigma, row.repetition, row.method, **fit_options)
+            refit = regenerate_fit
+            if neural_budget and row.method in NEURAL_METHODS:
+                refit = regenerate_budget_fit
+                fit_options.setdefault("seeds", None)
+            fit = refit(slug, row.n, row.sigma, row.repetition, row.method, **fit_options)
             if fit.status != "ok" or fit.predict is None:
                 raise ValueError(f"Unable to refit {slug}, n={row.n}, σ={row.sigma}, "
                                  f"repetition {row.repetition}, {row.method}: {fit.detail}")
@@ -576,7 +596,7 @@ def _neural_page(fig, neural, checkpoints):
                size=8.6)
 
 
-def _close(fig, data, config_label, *, spline_corrected=False):
+def _close(fig, data, config_label, *, spline_corrected=False, neural_budget=False):
     _heading(fig, "Conclusions and reproduction")
     reps = data["representative_fits"]
     ranked = data["rank_summary"].query("stratum == 'overall'").sort_values("mean_excess_mse")
@@ -628,14 +648,24 @@ def _close(fig, data, config_label, *, spline_corrected=False):
                "the diagnostic data and representative predictions to be regenerated.", .417)
 
     _label(fig, "Reproducibility", .345)
-    _paragraph(fig, f"This report uses {config_label}. PROTOCOL.md gives the frozen specifications and README.md "
-               "gives the locked install, test, resume, analysis, figure and report commands.", .313)
+    if neural_budget:
+        reproduction = (f"The repeat uses {config_label}. The follow-up protocol specifies both networks and the "
+                        "paired replay. Its README gives the workflow, and the companion report analyses the width "
+                        "and duration contrasts.")
+    else:
+        reproduction = (f"This report uses {config_label}. PROTOCOL.md gives the frozen specifications and README.md "
+                        "gives the locked install, test, resume, analysis, figure and report commands.")
+    _paragraph(fig, reproduction, .313)
     _paragraph(fig, "The repository includes repetition-level losses, aggregated performance, simultaneous "
                "paired comparisons, uncertainty-aware ranks, regional diagnostics and the selected repetition "
                "for each plotted fit.", .244)
     _paragraph(fig, "The input functions include the canonical Donoho–Johnstone Blocks, Doppler, HeaviSine and "
                "Bumps examples. Reference details and exact parameter values appear in PROTOCOL.md.", .173)
-    if spline_corrected:
+    if neural_budget:
+        _paragraph(fig, "The classical and sample-mean losses are the verified original rows. All neural losses "
+                   "use the same original noisy test responses. The two expanded procedures share the original "
+                   "neural split and one expanded training trajectory.", .111, size=8.8)
+    elif spline_corrected:
         _paragraph(fig, "Near-coincident training knots exposed cancellation in spline GCV. Independent high-precision "
                    "checks validated the numerical correction. Every spline fit was recalculated from its original data "
                    "streams using the precommitted objective, λ grid and GCV rule.", .111, size=8.8)
@@ -646,7 +676,7 @@ def _pdf_file(path, title):
                                     "Creator": "regstudy", "CreationDate": None, "ModDate": None})
 
 
-def build_report(results, figures, output, *, config=None, figures_only=False):
+def build_report(results, figures, output, *, config=None, figures_only=False, neural_budget=False):
     """Render from the saved analysis tables and refit only the cited repetitions."""
     results, figures, output = Path(results), Path(figures), Path(output)
     config = Path(config) if config is not None else MAIN_CONFIG
@@ -662,7 +692,7 @@ def build_report(results, figures, output, *, config=None, figures_only=False):
     output.parent.mkdir(parents=True, exist_ok=True)
     representative_path = figures / "representative-fits.pdf"
     representatives = data["representative_fits"]
-    curves = _figure_rows(representatives, configuration)
+    curves = _figure_rows(representatives, configuration, neural_budget=neural_budget)
     function_order = [slug for slug in FUNCTIONS if slug in curves]
 
     with mpl.rc_context(PDF_STYLE):
@@ -673,12 +703,14 @@ def build_report(results, figures, output, *, config=None, figures_only=False):
                 figure_pdf.savefig(fig)
         if figures_only:
             return
-        with _pdf_file(output, "Prediction in univariate regression") as pdf:
+        title = "Expanded neural budget in univariate regression" if neural_budget else "Prediction in univariate regression"
+        with _pdf_file(output, title) as pdf:
             cover = _page(1, "Study summary", draft=draft)
-            _cover(cover, data, configuration.test_size)
+            _cover(cover, data, configuration.test_size, neural_budget=neural_budget)
             pdf.savefig(cover)
             design = _page(2, "Study design", draft=draft)
-            _design(design, data["performance"], data["tuning_boundaries"], configuration.test_size)
+            _design(design, data["performance"], data["tuning_boundaries"], configuration.test_size,
+                    neural_budget=neural_budget)
             pdf.savefig(design)
             gallery = _page(3, "Truth gallery", draft=draft)
             _gallery(gallery)
@@ -703,7 +735,7 @@ def build_report(results, figures, output, *, config=None, figures_only=False):
             _neural_page(fig, data["neural_stopping"], data["neural_checkpoints"])
             pdf.savefig(fig)
             fig = _page(number + 3, "Reproducibility", draft=draft)
-            _close(fig, data, config.as_posix(), spline_corrected=spline_corrected)
+            _close(fig, data, config.as_posix(), spline_corrected=spline_corrected, neural_budget=neural_budget)
             pdf.savefig(fig)
 
 
@@ -714,8 +746,10 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("report/regression-simulation.pdf"))
     parser.add_argument("--config", type=Path)
     parser.add_argument("--figures-only", action="store_true")
+    parser.add_argument("--neural-budget", action="store_true", help="Render the expanded neural repeat")
     args = parser.parse_args()
-    build_report(args.results, args.figures, args.output, config=args.config, figures_only=args.figures_only)
+    build_report(args.results, args.figures, args.output, config=args.config, figures_only=args.figures_only,
+                 neural_budget=args.neural_budget)
 
 
 if __name__ == "__main__":

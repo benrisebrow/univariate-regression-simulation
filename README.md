@@ -6,6 +6,8 @@ This study compares ten regression procedures and a training-mean diagnostic acr
 
 The smoothing spline earned the most clear first places (71 of 150). Local linear regression had the smallest average excess MSE above the scenario leaders, including under equal family weights. Fifty-three scenarios had no clear winner.
 
+The [expanded neural-budget repeat](followup/neural-budget/README.md) uses the same datasets with a 128-unit network and 1,600 Adam updates. Its [focused report](followup/neural-budget/report.pdf) measures the effects of width and training duration.
+
 ## Install and test
 
 The commands below use a POSIX shell and [uv](https://docs.astral.sh/uv/). The reference run used Linux and CPython 3.12.14. The Python version is in `.python-version` and `uv.lock` pins the transitive environment. Run from the repository root.
