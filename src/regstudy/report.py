@@ -685,9 +685,10 @@ def build_report(results, figures, output, *, config=None, figures_only=False, n
     data = {name: pd.read_csv(results / f"{name}.csv") for name in table_names}
     draft = config.name != "main.json"
     manifest_path = results / "run_manifest.json"
-    spline_corrected = False
-    if not figures_only and not draft and manifest_path.is_file():
-        spline_corrected = bool(json.loads(manifest_path.read_text()).get("spline_correction"))
+    manifest = json.loads(manifest_path.read_text()) if manifest_path.is_file() else None
+    if manifest is not None and neural_budget != ("original_raw_sha256" in manifest):
+        raise ValueError("The selected neural budget does not match the results manifest")
+    spline_corrected = bool(manifest and manifest.get("spline_correction")) and not draft
     figures.mkdir(parents=True, exist_ok=True)
     output.parent.mkdir(parents=True, exist_ok=True)
     representative_path = figures / "representative-fits.pdf"
@@ -696,9 +697,11 @@ def build_report(results, figures, output, *, config=None, figures_only=False, n
     function_order = [slug for slug in FUNCTIONS if slug in curves]
 
     with mpl.rc_context(PDF_STYLE):
-        with _pdf_file(representative_path, "Representative regression fits") as figure_pdf:
+        figure_title = "Expanded neural study · representative fits" if neural_budget else "Representative regression fits"
+        figure_section = "Expanded budget · representative fits" if neural_budget else "Representative fits"
+        with _pdf_file(representative_path, figure_title) as figure_pdf:
             for number, slug in enumerate(function_order, 1):
-                fig = _page(number, "Representative fits", draft=draft)
+                fig = _page(number, figure_section, draft=draft)
                 _representative_page(fig, slug, representatives.query("function == @slug"), curves[slug])
                 figure_pdf.savefig(fig)
         if figures_only:
