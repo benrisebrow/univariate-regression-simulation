@@ -6,6 +6,8 @@ The original thin-plate spline, fixed random forest, and 128-unit standard netwo
 
 [Table-based report](report.pdf) · [Registered protocol](PROTOCOL.md) · [Run status](STATUS.md)
 
+The neural net earned 20 clear firsts across 42 oblique ridge settings and five across their aligned counterparts. In the five-dimensional low-noise sample of 4,000, it beat both other methods on each of the three oblique shapes. Rotation raised forest MSE by 25.2% on average across matched ridge settings. The network MSE changed by −0.00215 and spline differences stayed within rounding error.
+
 ## Reproduction
 
 Run from the repository root.

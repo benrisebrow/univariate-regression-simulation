@@ -1,0 +1,101 @@
+{
+  "settings": 96,
+  "repetitions_per_setting": 100,
+  "test_size": 20000,
+  "independent_data_blocks": 1400,
+  "method_rows": {
+    "smoothing_spline": 9600,
+    "random_forest": 9600,
+    "neural_fixed": 9600
+  },
+  "total_rows": 28800,
+  "recorded_failures": {},
+  "raw_sha256": "158dc573db70c50eb7f75add77c5073e0af6ba7bcb96bd7ed36cab70c5b9d789",
+  "exact_replays": [
+    {
+      "d": 2,
+      "n": 500,
+      "sigma": 1.0,
+      "repetition": 9,
+      "shape": "ridge_sum",
+      "presentations": [
+        "aligned",
+        "oblique"
+      ]
+    },
+    {
+      "d": 5,
+      "n": 4000,
+      "sigma": 0.25,
+      "repetition": 14,
+      "shape": "wave",
+      "presentations": [
+        "aligned",
+        "oblique"
+      ]
+    },
+    {
+      "d": 2,
+      "n": 2000,
+      "sigma": 1.0,
+      "repetition": 32,
+      "shape": "kink",
+      "presentations": [
+        "aligned",
+        "oblique"
+      ]
+    },
+    {
+      "d": 5,
+      "n": 2000,
+      "sigma": 1.0,
+      "repetition": 43,
+      "shape": "radial_quadratic",
+      "presentations": [
+        "aligned"
+      ]
+    },
+    {
+      "d": 3,
+      "n": 500,
+      "sigma": 1.0,
+      "repetition": 49,
+      "shape": "radial_quadratic",
+      "presentations": [
+        "aligned"
+      ]
+    },
+    {
+      "d": 3,
+      "n": 500,
+      "sigma": 1.0,
+      "repetition": 63,
+      "shape": "radial_quadratic",
+      "presentations": [
+        "aligned"
+      ]
+    },
+    {
+      "d": 3,
+      "n": 500,
+      "sigma": 1.0,
+      "repetition": 77,
+      "shape": "wave",
+      "presentations": [
+        "aligned",
+        "oblique"
+      ]
+    },
+    {
+      "d": 5,
+      "n": 2000,
+      "sigma": 0.25,
+      "repetition": 79,
+      "shape": "wave",
+      "presentations": [
+        "aligned",
+        "oblique"
+      ]
+    }
+  ]
+}
