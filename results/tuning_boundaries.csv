@@ -1,0 +1,454 @@
+stratum,function,family,n,sigma,method,selections,lower_count,lower_fraction,upper_count,upper_fraction,linear_limit_count,linear_limit_fraction
+overall,,,,,knn,30000,407,0.013566666666666666,584,0.019466666666666667,0,0.0
+overall,,,,,local_linear,30000,1266,0.0422,0,0.0,0,0.0
+overall,,,,,smoothing_spline,30000,277,0.009233333333333333,417,0.0139,2166,0.0722
+scenario,blocks,Discontinuous,100.0,0.25,knn,200,67,0.335,0,0.0,0,0.0
+scenario,blocks,Discontinuous,100.0,0.25,local_linear,200,71,0.355,0,0.0,0,0.0
+scenario,blocks,Discontinuous,100.0,0.25,smoothing_spline,200,11,0.055,0,0.0,0,0.0
+scenario,blocks,Discontinuous,100.0,1.0,knn,200,0,0.0,2,0.01,0,0.0
+scenario,blocks,Discontinuous,100.0,1.0,local_linear,200,16,0.08,0,0.0,0,0.0
+scenario,blocks,Discontinuous,100.0,1.0,smoothing_spline,200,4,0.02,0,0.0,0,0.0
+scenario,blocks,Discontinuous,500.0,0.25,knn,200,3,0.015,0,0.0,0,0.0
+scenario,blocks,Discontinuous,500.0,0.25,local_linear,200,34,0.17,0,0.0,0,0.0
+scenario,blocks,Discontinuous,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,blocks,Discontinuous,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,blocks,Discontinuous,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,blocks,Discontinuous,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,blocks,Discontinuous,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,blocks,Discontinuous,2000.0,0.25,local_linear,200,2,0.01,0,0.0,0,0.0
+scenario,blocks,Discontinuous,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,blocks,Discontinuous,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,blocks,Discontinuous,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,blocks,Discontinuous,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,100.0,0.25,knn,200,23,0.115,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,100.0,0.25,local_linear,200,40,0.2,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,100.0,0.25,smoothing_spline,200,5,0.025,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,100.0,1.0,knn,200,0,0.0,1,0.005,0,0.0
+scenario,bump_boundary,Smooth,100.0,1.0,local_linear,200,8,0.04,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,100.0,1.0,smoothing_spline,200,4,0.02,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,500.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,bump_boundary,Smooth,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,bump_interior,Smooth,100.0,0.25,knn,200,14,0.07,0,0.0,0,0.0
+scenario,bump_interior,Smooth,100.0,0.25,local_linear,200,56,0.28,0,0.0,0,0.0
+scenario,bump_interior,Smooth,100.0,0.25,smoothing_spline,200,5,0.025,0,0.0,0,0.0
+scenario,bump_interior,Smooth,100.0,1.0,knn,200,0,0.0,3,0.015,0,0.0
+scenario,bump_interior,Smooth,100.0,1.0,local_linear,200,15,0.075,0,0.0,0,0.0
+scenario,bump_interior,Smooth,100.0,1.0,smoothing_spline,200,2,0.01,0,0.0,0,0.0
+scenario,bump_interior,Smooth,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,bump_interior,Smooth,500.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,bump_interior,Smooth,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,bump_interior,Smooth,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,bump_interior,Smooth,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,bump_interior,Smooth,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,bump_interior,Smooth,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,bump_interior,Smooth,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,bump_interior,Smooth,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,bump_interior,Smooth,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,bump_interior,Smooth,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,bump_interior,Smooth,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,bumps,Local irregularity,100.0,0.25,knn,200,54,0.27,4,0.02,0,0.0
+scenario,bumps,Local irregularity,100.0,0.25,local_linear,200,51,0.255,0,0.0,0,0.0
+scenario,bumps,Local irregularity,100.0,0.25,smoothing_spline,200,16,0.08,0,0.0,0,0.0
+scenario,bumps,Local irregularity,100.0,1.0,knn,200,2,0.01,29,0.145,0,0.0
+scenario,bumps,Local irregularity,100.0,1.0,local_linear,200,15,0.075,0,0.0,0,0.0
+scenario,bumps,Local irregularity,100.0,1.0,smoothing_spline,200,12,0.06,9,0.045,35,0.175
+scenario,bumps,Local irregularity,500.0,0.25,knn,200,72,0.36,0,0.0,0,0.0
+scenario,bumps,Local irregularity,500.0,0.25,local_linear,200,49,0.245,0,0.0,0,0.0
+scenario,bumps,Local irregularity,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,bumps,Local irregularity,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,bumps,Local irregularity,500.0,1.0,local_linear,200,12,0.06,0,0.0,0,0.0
+scenario,bumps,Local irregularity,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,bumps,Local irregularity,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,bumps,Local irregularity,2000.0,0.25,local_linear,200,17,0.085,0,0.0,0,0.0
+scenario,bumps,Local irregularity,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,bumps,Local irregularity,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,bumps,Local irregularity,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,bumps,Local irregularity,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,constant,Simple parametric,100.0,0.25,knn,200,0,0.0,93,0.465,0,0.0
+scenario,constant,Simple parametric,100.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,constant,Simple parametric,100.0,0.25,smoothing_spline,200,3,0.015,37,0.185,125,0.625
+scenario,constant,Simple parametric,100.0,1.0,knn,200,0,0.0,91,0.455,0,0.0
+scenario,constant,Simple parametric,100.0,1.0,local_linear,200,1,0.005,0,0.0,0,0.0
+scenario,constant,Simple parametric,100.0,1.0,smoothing_spline,200,3,0.015,28,0.14,137,0.685
+scenario,constant,Simple parametric,500.0,0.25,knn,200,0,0.0,96,0.48,0,0.0
+scenario,constant,Simple parametric,500.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,constant,Simple parametric,500.0,0.25,smoothing_spline,200,0,0.0,20,0.1,156,0.78
+scenario,constant,Simple parametric,500.0,1.0,knn,200,0,0.0,89,0.445,0,0.0
+scenario,constant,Simple parametric,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,constant,Simple parametric,500.0,1.0,smoothing_spline,200,0,0.0,30,0.15,148,0.74
+scenario,constant,Simple parametric,2000.0,0.25,knn,200,0,0.0,85,0.425,0,0.0
+scenario,constant,Simple parametric,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,constant,Simple parametric,2000.0,0.25,smoothing_spline,200,0,0.0,21,0.105,170,0.85
+scenario,constant,Simple parametric,2000.0,1.0,knn,200,0,0.0,90,0.45,0,0.0
+scenario,constant,Simple parametric,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,constant,Simple parametric,2000.0,1.0,smoothing_spline,200,0,0.0,28,0.14,156,0.78
+scenario,cubic,Simple parametric,100.0,0.25,knn,200,2,0.01,0,0.0,0,0.0
+scenario,cubic,Simple parametric,100.0,0.25,local_linear,200,8,0.04,0,0.0,0,0.0
+scenario,cubic,Simple parametric,100.0,0.25,smoothing_spline,200,5,0.025,0,0.0,0,0.0
+scenario,cubic,Simple parametric,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cubic,Simple parametric,100.0,1.0,local_linear,200,3,0.015,0,0.0,0,0.0
+scenario,cubic,Simple parametric,100.0,1.0,smoothing_spline,200,4,0.02,0,0.0,0,0.0
+scenario,cubic,Simple parametric,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cubic,Simple parametric,500.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,cubic,Simple parametric,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,cubic,Simple parametric,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cubic,Simple parametric,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,cubic,Simple parametric,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,cubic,Simple parametric,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cubic,Simple parametric,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,cubic,Simple parametric,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,cubic,Simple parametric,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cubic,Simple parametric,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,cubic,Simple parametric,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,100.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,100.0,0.25,local_linear,200,4,0.02,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,100.0,0.25,smoothing_spline,200,4,0.02,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,100.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,100.0,1.0,smoothing_spline,200,4,0.02,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,500.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_mild,Local irregularity,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,100.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,100.0,0.25,local_linear,200,17,0.085,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,100.0,0.25,smoothing_spline,200,7,0.035,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,100.0,1.0,local_linear,200,2,0.01,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,100.0,1.0,smoothing_spline,200,8,0.04,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,500.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,cusp_sharp,Local irregularity,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,doppler,Local irregularity,100.0,0.25,knn,200,55,0.275,0,0.0,0,0.0
+scenario,doppler,Local irregularity,100.0,0.25,local_linear,200,59,0.295,0,0.0,0,0.0
+scenario,doppler,Local irregularity,100.0,0.25,smoothing_spline,200,8,0.04,0,0.0,0,0.0
+scenario,doppler,Local irregularity,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,doppler,Local irregularity,100.0,1.0,local_linear,200,24,0.12,0,0.0,0,0.0
+scenario,doppler,Local irregularity,100.0,1.0,smoothing_spline,200,3,0.015,0,0.0,0,0.0
+scenario,doppler,Local irregularity,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,doppler,Local irregularity,500.0,0.25,local_linear,200,32,0.16,0,0.0,0,0.0
+scenario,doppler,Local irregularity,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,doppler,Local irregularity,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,doppler,Local irregularity,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,doppler,Local irregularity,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,doppler,Local irregularity,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,doppler,Local irregularity,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,doppler,Local irregularity,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,doppler,Local irregularity,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,doppler,Local irregularity,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,doppler,Local irregularity,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,100.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,100.0,0.25,local_linear,200,15,0.075,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,100.0,0.25,smoothing_spline,200,6,0.03,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,100.0,1.0,local_linear,200,1,0.005,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,100.0,1.0,smoothing_spline,200,6,0.03,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,500.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,heavisine,Discontinuous,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,kink,Local irregularity,100.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,kink,Local irregularity,100.0,0.25,local_linear,200,3,0.015,0,0.0,0,0.0
+scenario,kink,Local irregularity,100.0,0.25,smoothing_spline,200,6,0.03,0,0.0,0,0.0
+scenario,kink,Local irregularity,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,kink,Local irregularity,100.0,1.0,local_linear,200,2,0.01,0,0.0,0,0.0
+scenario,kink,Local irregularity,100.0,1.0,smoothing_spline,200,2,0.01,0,0.0,0,0.0
+scenario,kink,Local irregularity,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,kink,Local irregularity,500.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,kink,Local irregularity,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,kink,Local irregularity,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,kink,Local irregularity,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,kink,Local irregularity,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,kink,Local irregularity,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,kink,Local irregularity,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,kink,Local irregularity,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,kink,Local irregularity,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,kink,Local irregularity,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,kink,Local irregularity,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,linear,Simple parametric,100.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,linear,Simple parametric,100.0,0.25,local_linear,200,1,0.005,0,0.0,0,0.0
+scenario,linear,Simple parametric,100.0,0.25,smoothing_spline,200,4,0.02,26,0.13,134,0.67
+scenario,linear,Simple parametric,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,linear,Simple parametric,100.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,linear,Simple parametric,100.0,1.0,smoothing_spline,200,3,0.015,34,0.17,130,0.65
+scenario,linear,Simple parametric,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,linear,Simple parametric,500.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,linear,Simple parametric,500.0,0.25,smoothing_spline,200,0,0.0,19,0.095,152,0.76
+scenario,linear,Simple parametric,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,linear,Simple parametric,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,linear,Simple parametric,500.0,1.0,smoothing_spline,200,0,0.0,28,0.14,139,0.695
+scenario,linear,Simple parametric,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,linear,Simple parametric,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,linear,Simple parametric,2000.0,0.25,smoothing_spline,200,0,0.0,20,0.1,165,0.825
+scenario,linear,Simple parametric,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,linear,Simple parametric,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,linear,Simple parametric,2000.0,1.0,smoothing_spline,200,0,0.0,21,0.105,164,0.82
+scenario,linear_to_rough,Heterogeneous,100.0,0.25,knn,200,1,0.005,0,0.0,0,0.0
+scenario,linear_to_rough,Heterogeneous,100.0,0.25,local_linear,200,38,0.19,0,0.0,0,0.0
+scenario,linear_to_rough,Heterogeneous,100.0,0.25,smoothing_spline,200,7,0.035,0,0.0,0,0.0
+scenario,linear_to_rough,Heterogeneous,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,linear_to_rough,Heterogeneous,100.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,linear_to_rough,Heterogeneous,100.0,1.0,smoothing_spline,200,1,0.005,8,0.04,11,0.055
+scenario,linear_to_rough,Heterogeneous,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,linear_to_rough,Heterogeneous,500.0,0.25,local_linear,200,3,0.015,0,0.0,0,0.0
+scenario,linear_to_rough,Heterogeneous,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,linear_to_rough,Heterogeneous,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,linear_to_rough,Heterogeneous,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,linear_to_rough,Heterogeneous,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,linear_to_rough,Heterogeneous,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,linear_to_rough,Heterogeneous,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,linear_to_rough,Heterogeneous,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,linear_to_rough,Heterogeneous,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,linear_to_rough,Heterogeneous,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,linear_to_rough,Heterogeneous,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,nearly_monotone,Smooth,100.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,nearly_monotone,Smooth,100.0,0.25,local_linear,200,9,0.045,0,0.0,0,0.0
+scenario,nearly_monotone,Smooth,100.0,0.25,smoothing_spline,200,6,0.03,1,0.005,3,0.015
+scenario,nearly_monotone,Smooth,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,nearly_monotone,Smooth,100.0,1.0,local_linear,200,1,0.005,0,0.0,0,0.0
+scenario,nearly_monotone,Smooth,100.0,1.0,smoothing_spline,200,3,0.015,29,0.145,129,0.645
+scenario,nearly_monotone,Smooth,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,nearly_monotone,Smooth,500.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,nearly_monotone,Smooth,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,nearly_monotone,Smooth,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,nearly_monotone,Smooth,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,nearly_monotone,Smooth,500.0,1.0,smoothing_spline,200,0,0.0,13,0.065,72,0.36
+scenario,nearly_monotone,Smooth,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,nearly_monotone,Smooth,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,nearly_monotone,Smooth,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,nearly_monotone,Smooth,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,nearly_monotone,Smooth,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,nearly_monotone,Smooth,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,2,0.01
+scenario,quadratic,Simple parametric,100.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,100.0,0.25,local_linear,200,4,0.02,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,100.0,0.25,smoothing_spline,200,4,0.02,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,100.0,1.0,local_linear,200,1,0.005,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,100.0,1.0,smoothing_spline,200,4,0.02,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,500.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,quadratic,Simple parametric,2000.0,1.0,smoothing_spline,200,0,0.0,6,0.03,0,0.0
+scenario,sigmoid,Smooth,100.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,sigmoid,Smooth,100.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,sigmoid,Smooth,100.0,0.25,smoothing_spline,200,9,0.045,0,0.0,0,0.0
+scenario,sigmoid,Smooth,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,sigmoid,Smooth,100.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,sigmoid,Smooth,100.0,1.0,smoothing_spline,200,2,0.01,2,0.01,16,0.08
+scenario,sigmoid,Smooth,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,sigmoid,Smooth,500.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,sigmoid,Smooth,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,sigmoid,Smooth,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,sigmoid,Smooth,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,sigmoid,Smooth,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,sigmoid,Smooth,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,sigmoid,Smooth,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,sigmoid,Smooth,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,sigmoid,Smooth,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,sigmoid,Smooth,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,sigmoid,Smooth,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,sine_high,Smooth,100.0,0.25,knn,200,41,0.205,0,0.0,0,0.0
+scenario,sine_high,Smooth,100.0,0.25,local_linear,200,92,0.46,0,0.0,0,0.0
+scenario,sine_high,Smooth,100.0,0.25,smoothing_spline,200,3,0.015,0,0.0,0,0.0
+scenario,sine_high,Smooth,100.0,1.0,knn,200,1,0.005,1,0.005,0,0.0
+scenario,sine_high,Smooth,100.0,1.0,local_linear,200,21,0.105,0,0.0,0,0.0
+scenario,sine_high,Smooth,100.0,1.0,smoothing_spline,200,3,0.015,0,0.0,0,0.0
+scenario,sine_high,Smooth,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,sine_high,Smooth,500.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,sine_high,Smooth,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,sine_high,Smooth,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,sine_high,Smooth,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,sine_high,Smooth,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,sine_high,Smooth,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,sine_high,Smooth,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,sine_high,Smooth,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,sine_high,Smooth,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,sine_high,Smooth,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,sine_high,Smooth,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,sine_low,Smooth,100.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,sine_low,Smooth,100.0,0.25,local_linear,200,3,0.015,0,0.0,0,0.0
+scenario,sine_low,Smooth,100.0,0.25,smoothing_spline,200,4,0.02,0,0.0,0,0.0
+scenario,sine_low,Smooth,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,sine_low,Smooth,100.0,1.0,local_linear,200,2,0.01,0,0.0,0,0.0
+scenario,sine_low,Smooth,100.0,1.0,smoothing_spline,200,2,0.01,0,0.0,0,0.0
+scenario,sine_low,Smooth,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,sine_low,Smooth,500.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,sine_low,Smooth,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,sine_low,Smooth,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,sine_low,Smooth,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,sine_low,Smooth,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,sine_low,Smooth,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,sine_low,Smooth,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,sine_low,Smooth,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,sine_low,Smooth,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,sine_low,Smooth,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,sine_low,Smooth,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,staircase,Discontinuous,100.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,staircase,Discontinuous,100.0,0.25,local_linear,200,23,0.115,0,0.0,0,0.0
+scenario,staircase,Discontinuous,100.0,0.25,smoothing_spline,200,6,0.03,0,0.0,0,0.0
+scenario,staircase,Discontinuous,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,staircase,Discontinuous,100.0,1.0,local_linear,200,4,0.02,0,0.0,0,0.0
+scenario,staircase,Discontinuous,100.0,1.0,smoothing_spline,200,4,0.02,23,0.115,72,0.36
+scenario,staircase,Discontinuous,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,staircase,Discontinuous,500.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,staircase,Discontinuous,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,staircase,Discontinuous,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,staircase,Discontinuous,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,staircase,Discontinuous,500.0,1.0,smoothing_spline,200,0,0.0,5,0.025,3,0.015
+scenario,staircase,Discontinuous,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,staircase,Discontinuous,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,staircase,Discontinuous,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,staircase,Discontinuous,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,staircase,Discontinuous,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,staircase,Discontinuous,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,100.0,0.25,knn,200,3,0.015,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,100.0,0.25,local_linear,200,41,0.205,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,100.0,0.25,smoothing_spline,200,10,0.05,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,100.0,1.0,local_linear,200,4,0.02,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,100.0,1.0,smoothing_spline,200,5,0.025,7,0.035,46,0.23
+scenario,three_regime,Heterogeneous,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,500.0,0.25,local_linear,200,12,0.06,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,three_regime,Heterogeneous,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,100.0,0.25,knn,200,4,0.02,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,100.0,0.25,local_linear,200,52,0.26,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,100.0,0.25,smoothing_spline,200,3,0.015,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,100.0,1.0,local_linear,200,3,0.015,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,100.0,1.0,smoothing_spline,200,3,0.015,1,0.005,0,0.0
+scenario,trend_plus_rough,Heterogeneous,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,500.0,0.25,local_linear,200,4,0.02,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,trend_plus_rough,Heterogeneous,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,100.0,0.25,knn,200,20,0.1,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,100.0,0.25,local_linear,200,65,0.325,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,100.0,0.25,smoothing_spline,200,12,0.06,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,100.0,1.0,local_linear,200,15,0.075,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,100.0,1.0,smoothing_spline,200,7,0.035,1,0.005,1,0.005
+scenario,two_roughness_regimes,Heterogeneous,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,500.0,0.25,local_linear,200,38,0.19,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,2000.0,0.25,local_linear,200,13,0.065,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,two_roughness_regimes,Heterogeneous,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,100.0,0.25,knn,200,18,0.09,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,100.0,0.25,local_linear,200,52,0.26,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,100.0,0.25,smoothing_spline,200,19,0.095,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,100.0,1.0,local_linear,200,4,0.02,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,100.0,1.0,smoothing_spline,200,4,0.02,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,500.0,0.25,local_linear,200,41,0.205,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,500.0,1.0,local_linear,200,1,0.005,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,2000.0,0.25,local_linear,200,22,0.11,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_025,Rough,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,100.0,0.25,knn,200,23,0.115,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,100.0,0.25,local_linear,200,58,0.29,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,100.0,0.25,smoothing_spline,200,8,0.04,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,100.0,1.0,local_linear,200,7,0.035,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,100.0,1.0,smoothing_spline,200,7,0.035,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,500.0,0.25,local_linear,200,18,0.09,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_050,Rough,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,100.0,0.25,knn,200,4,0.02,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,100.0,0.25,local_linear,200,51,0.255,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,100.0,0.25,smoothing_spline,200,1,0.005,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,100.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,100.0,1.0,local_linear,200,5,0.025,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,100.0,1.0,smoothing_spline,200,5,0.025,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,500.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,500.0,0.25,local_linear,200,1,0.005,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,500.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,500.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,500.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,500.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,2000.0,0.25,knn,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,2000.0,0.25,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,2000.0,0.25,smoothing_spline,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,2000.0,1.0,knn,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,2000.0,1.0,local_linear,200,0,0.0,0,0.0,0,0.0
+scenario,weierstrass_075,Rough,2000.0,1.0,smoothing_spline,200,0,0.0,0,0.0,0,0.0

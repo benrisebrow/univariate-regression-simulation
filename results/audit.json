@@ -1,0 +1,72 @@
+{
+  "scenarios": 150,
+  "repetitions_per_scenario": 200,
+  "paired_repetitions": 30000,
+  "test_observations_per_repetition": 20000,
+  "method_rows": 330000,
+  "rows_per_method": {
+    "linear": 30000,
+    "quadratic": 30000,
+    "cubic": 30000,
+    "random_forest": 30000,
+    "knn": 30000,
+    "local_linear": 30000,
+    "isotonic": 30000,
+    "smoothing_spline": 30000,
+    "neural_early": 30000,
+    "neural_fixed": 30000,
+    "mean": 30000
+  },
+  "recorded_failures": {},
+  "exact_replays": [
+    {
+      "function": "bump_interior",
+      "n": 100,
+      "sigma": 1.0,
+      "repetition": 119
+    },
+    {
+      "function": "staircase",
+      "n": 500,
+      "sigma": 1.0,
+      "repetition": 127
+    },
+    {
+      "function": "blocks",
+      "n": 500,
+      "sigma": 0.25,
+      "repetition": 27
+    },
+    {
+      "function": "kink",
+      "n": 2000,
+      "sigma": 0.25,
+      "repetition": 33
+    },
+    {
+      "function": "bumps",
+      "n": 100,
+      "sigma": 0.25,
+      "repetition": 170
+    },
+    {
+      "function": "bumps",
+      "n": 2000,
+      "sigma": 1.0,
+      "repetition": 147
+    },
+    {
+      "function": "two_roughness_regimes",
+      "n": 500,
+      "sigma": 0.25,
+      "repetition": 28
+    },
+    {
+      "function": "two_roughness_regimes",
+      "n": 2000,
+      "sigma": 1.0,
+      "repetition": 84
+    }
+  ],
+  "raw_sha256": "9fbdd4ae0bec7f32244db565b560101c5439f628d6a23882df348ec0f316d0d0"
+}

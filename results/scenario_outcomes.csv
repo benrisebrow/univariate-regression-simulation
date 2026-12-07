@@ -1,0 +1,151 @@
+function,family,n,sigma,paired,lowest_mean_method,winner
+blocks,Discontinuous,100,0.25,200,random_forest,random_forest
+blocks,Discontinuous,100,1.0,200,random_forest,NO CLEAR WINNER
+blocks,Discontinuous,500,0.25,200,random_forest,random_forest
+blocks,Discontinuous,500,1.0,200,smoothing_spline,smoothing_spline
+blocks,Discontinuous,2000,0.25,200,random_forest,random_forest
+blocks,Discontinuous,2000,1.0,200,smoothing_spline,smoothing_spline
+bump_boundary,Smooth,100,0.25,200,knn,NO CLEAR WINNER
+bump_boundary,Smooth,100,1.0,200,neural_fixed,NO CLEAR WINNER
+bump_boundary,Smooth,500,0.25,200,smoothing_spline,smoothing_spline
+bump_boundary,Smooth,500,1.0,200,smoothing_spline,smoothing_spline
+bump_boundary,Smooth,2000,0.25,200,smoothing_spline,smoothing_spline
+bump_boundary,Smooth,2000,1.0,200,smoothing_spline,smoothing_spline
+bump_interior,Smooth,100,0.25,200,local_linear,NO CLEAR WINNER
+bump_interior,Smooth,100,1.0,200,random_forest,NO CLEAR WINNER
+bump_interior,Smooth,500,0.25,200,smoothing_spline,smoothing_spline
+bump_interior,Smooth,500,1.0,200,smoothing_spline,smoothing_spline
+bump_interior,Smooth,2000,0.25,200,smoothing_spline,smoothing_spline
+bump_interior,Smooth,2000,1.0,200,smoothing_spline,smoothing_spline
+bumps,Local irregularity,100,0.25,200,random_forest,random_forest
+bumps,Local irregularity,100,1.0,200,random_forest,NO CLEAR WINNER
+bumps,Local irregularity,500,0.25,200,smoothing_spline,smoothing_spline
+bumps,Local irregularity,500,1.0,200,smoothing_spline,smoothing_spline
+bumps,Local irregularity,2000,0.25,200,smoothing_spline,smoothing_spline
+bumps,Local irregularity,2000,1.0,200,smoothing_spline,smoothing_spline
+constant,Simple parametric,100,0.25,200,linear,NO CLEAR WINNER
+constant,Simple parametric,100,1.0,200,linear,NO CLEAR WINNER
+constant,Simple parametric,500,0.25,200,linear,linear
+constant,Simple parametric,500,1.0,200,linear,linear
+constant,Simple parametric,2000,0.25,200,linear,linear
+constant,Simple parametric,2000,1.0,200,linear,linear
+cubic,Simple parametric,100,0.25,200,cubic,NO CLEAR WINNER
+cubic,Simple parametric,100,1.0,200,cubic,NO CLEAR WINNER
+cubic,Simple parametric,500,0.25,200,cubic,cubic
+cubic,Simple parametric,500,1.0,200,cubic,cubic
+cubic,Simple parametric,2000,0.25,200,cubic,cubic
+cubic,Simple parametric,2000,1.0,200,cubic,cubic
+cusp_mild,Local irregularity,100,0.25,200,neural_fixed,NO CLEAR WINNER
+cusp_mild,Local irregularity,100,1.0,200,neural_fixed,NO CLEAR WINNER
+cusp_mild,Local irregularity,500,0.25,200,smoothing_spline,smoothing_spline
+cusp_mild,Local irregularity,500,1.0,200,neural_fixed,NO CLEAR WINNER
+cusp_mild,Local irregularity,2000,0.25,200,smoothing_spline,smoothing_spline
+cusp_mild,Local irregularity,2000,1.0,200,smoothing_spline,smoothing_spline
+cusp_sharp,Local irregularity,100,0.25,200,local_linear,NO CLEAR WINNER
+cusp_sharp,Local irregularity,100,1.0,200,neural_fixed,NO CLEAR WINNER
+cusp_sharp,Local irregularity,500,0.25,200,smoothing_spline,smoothing_spline
+cusp_sharp,Local irregularity,500,1.0,200,smoothing_spline,smoothing_spline
+cusp_sharp,Local irregularity,2000,0.25,200,smoothing_spline,smoothing_spline
+cusp_sharp,Local irregularity,2000,1.0,200,smoothing_spline,smoothing_spline
+doppler,Local irregularity,100,0.25,200,knn,NO CLEAR WINNER
+doppler,Local irregularity,100,1.0,200,random_forest,NO CLEAR WINNER
+doppler,Local irregularity,500,0.25,200,smoothing_spline,smoothing_spline
+doppler,Local irregularity,500,1.0,200,smoothing_spline,smoothing_spline
+doppler,Local irregularity,2000,0.25,200,smoothing_spline,smoothing_spline
+doppler,Local irregularity,2000,1.0,200,smoothing_spline,smoothing_spline
+heavisine,Discontinuous,100,0.25,200,local_linear,NO CLEAR WINNER
+heavisine,Discontinuous,100,1.0,200,local_linear,NO CLEAR WINNER
+heavisine,Discontinuous,500,0.25,200,smoothing_spline,smoothing_spline
+heavisine,Discontinuous,500,1.0,200,smoothing_spline,smoothing_spline
+heavisine,Discontinuous,2000,0.25,200,smoothing_spline,smoothing_spline
+heavisine,Discontinuous,2000,1.0,200,smoothing_spline,smoothing_spline
+kink,Local irregularity,100,0.25,200,neural_fixed,NO CLEAR WINNER
+kink,Local irregularity,100,1.0,200,neural_fixed,NO CLEAR WINNER
+kink,Local irregularity,500,0.25,200,smoothing_spline,NO CLEAR WINNER
+kink,Local irregularity,500,1.0,200,neural_fixed,neural_fixed
+kink,Local irregularity,2000,0.25,200,smoothing_spline,smoothing_spline
+kink,Local irregularity,2000,1.0,200,neural_fixed,neural_fixed
+linear,Simple parametric,100,0.25,200,linear,NO CLEAR WINNER
+linear,Simple parametric,100,1.0,200,linear,NO CLEAR WINNER
+linear,Simple parametric,500,0.25,200,linear,linear
+linear,Simple parametric,500,1.0,200,linear,linear
+linear,Simple parametric,2000,0.25,200,linear,linear
+linear,Simple parametric,2000,1.0,200,linear,linear
+linear_to_rough,Heterogeneous,100,0.25,200,random_forest,NO CLEAR WINNER
+linear_to_rough,Heterogeneous,100,1.0,200,neural_fixed,NO CLEAR WINNER
+linear_to_rough,Heterogeneous,500,0.25,200,smoothing_spline,smoothing_spline
+linear_to_rough,Heterogeneous,500,1.0,200,smoothing_spline,smoothing_spline
+linear_to_rough,Heterogeneous,2000,0.25,200,smoothing_spline,smoothing_spline
+linear_to_rough,Heterogeneous,2000,1.0,200,smoothing_spline,smoothing_spline
+nearly_monotone,Smooth,100,0.25,200,isotonic,NO CLEAR WINNER
+nearly_monotone,Smooth,100,1.0,200,linear,NO CLEAR WINNER
+nearly_monotone,Smooth,500,0.25,200,smoothing_spline,smoothing_spline
+nearly_monotone,Smooth,500,1.0,200,smoothing_spline,NO CLEAR WINNER
+nearly_monotone,Smooth,2000,0.25,200,smoothing_spline,smoothing_spline
+nearly_monotone,Smooth,2000,1.0,200,smoothing_spline,smoothing_spline
+quadratic,Simple parametric,100,0.25,200,quadratic,NO CLEAR WINNER
+quadratic,Simple parametric,100,1.0,200,quadratic,NO CLEAR WINNER
+quadratic,Simple parametric,500,0.25,200,quadratic,quadratic
+quadratic,Simple parametric,500,1.0,200,quadratic,quadratic
+quadratic,Simple parametric,2000,0.25,200,quadratic,quadratic
+quadratic,Simple parametric,2000,1.0,200,quadratic,quadratic
+sigmoid,Smooth,100,0.25,200,local_linear,NO CLEAR WINNER
+sigmoid,Smooth,100,1.0,200,cubic,NO CLEAR WINNER
+sigmoid,Smooth,500,0.25,200,smoothing_spline,smoothing_spline
+sigmoid,Smooth,500,1.0,200,smoothing_spline,smoothing_spline
+sigmoid,Smooth,2000,0.25,200,smoothing_spline,smoothing_spline
+sigmoid,Smooth,2000,1.0,200,smoothing_spline,smoothing_spline
+sine_high,Smooth,100,0.25,200,smoothing_spline,smoothing_spline
+sine_high,Smooth,100,1.0,200,random_forest,NO CLEAR WINNER
+sine_high,Smooth,500,0.25,200,smoothing_spline,smoothing_spline
+sine_high,Smooth,500,1.0,200,smoothing_spline,smoothing_spline
+sine_high,Smooth,2000,0.25,200,smoothing_spline,smoothing_spline
+sine_high,Smooth,2000,1.0,200,smoothing_spline,smoothing_spline
+sine_low,Smooth,100,0.25,200,local_linear,NO CLEAR WINNER
+sine_low,Smooth,100,1.0,200,cubic,NO CLEAR WINNER
+sine_low,Smooth,500,0.25,200,smoothing_spline,smoothing_spline
+sine_low,Smooth,500,1.0,200,smoothing_spline,NO CLEAR WINNER
+sine_low,Smooth,2000,0.25,200,smoothing_spline,smoothing_spline
+sine_low,Smooth,2000,1.0,200,smoothing_spline,smoothing_spline
+staircase,Discontinuous,100,0.25,200,isotonic,NO CLEAR WINNER
+staircase,Discontinuous,100,1.0,200,linear,NO CLEAR WINNER
+staircase,Discontinuous,500,0.25,200,isotonic,isotonic
+staircase,Discontinuous,500,1.0,200,isotonic,isotonic
+staircase,Discontinuous,2000,0.25,200,isotonic,isotonic
+staircase,Discontinuous,2000,1.0,200,isotonic,isotonic
+three_regime,Heterogeneous,100,0.25,200,random_forest,NO CLEAR WINNER
+three_regime,Heterogeneous,100,1.0,200,linear,NO CLEAR WINNER
+three_regime,Heterogeneous,500,0.25,200,smoothing_spline,smoothing_spline
+three_regime,Heterogeneous,500,1.0,200,smoothing_spline,smoothing_spline
+three_regime,Heterogeneous,2000,0.25,200,smoothing_spline,smoothing_spline
+three_regime,Heterogeneous,2000,1.0,200,smoothing_spline,smoothing_spline
+trend_plus_rough,Heterogeneous,100,0.25,200,local_linear,NO CLEAR WINNER
+trend_plus_rough,Heterogeneous,100,1.0,200,neural_fixed,NO CLEAR WINNER
+trend_plus_rough,Heterogeneous,500,0.25,200,smoothing_spline,smoothing_spline
+trend_plus_rough,Heterogeneous,500,1.0,200,smoothing_spline,smoothing_spline
+trend_plus_rough,Heterogeneous,2000,0.25,200,smoothing_spline,smoothing_spline
+trend_plus_rough,Heterogeneous,2000,1.0,200,smoothing_spline,smoothing_spline
+two_roughness_regimes,Heterogeneous,100,0.25,200,random_forest,NO CLEAR WINNER
+two_roughness_regimes,Heterogeneous,100,1.0,200,random_forest,NO CLEAR WINNER
+two_roughness_regimes,Heterogeneous,500,0.25,200,smoothing_spline,NO CLEAR WINNER
+two_roughness_regimes,Heterogeneous,500,1.0,200,smoothing_spline,smoothing_spline
+two_roughness_regimes,Heterogeneous,2000,0.25,200,smoothing_spline,smoothing_spline
+two_roughness_regimes,Heterogeneous,2000,1.0,200,smoothing_spline,smoothing_spline
+weierstrass_025,Rough,100,0.25,200,knn,NO CLEAR WINNER
+weierstrass_025,Rough,100,1.0,200,local_linear,NO CLEAR WINNER
+weierstrass_025,Rough,500,0.25,200,smoothing_spline,NO CLEAR WINNER
+weierstrass_025,Rough,500,1.0,200,smoothing_spline,smoothing_spline
+weierstrass_025,Rough,2000,0.25,200,smoothing_spline,smoothing_spline
+weierstrass_025,Rough,2000,1.0,200,smoothing_spline,smoothing_spline
+weierstrass_050,Rough,100,0.25,200,local_linear,NO CLEAR WINNER
+weierstrass_050,Rough,100,1.0,200,local_linear,NO CLEAR WINNER
+weierstrass_050,Rough,500,0.25,200,smoothing_spline,smoothing_spline
+weierstrass_050,Rough,500,1.0,200,smoothing_spline,smoothing_spline
+weierstrass_050,Rough,2000,0.25,200,smoothing_spline,smoothing_spline
+weierstrass_050,Rough,2000,1.0,200,smoothing_spline,smoothing_spline
+weierstrass_075,Rough,100,0.25,200,local_linear,NO CLEAR WINNER
+weierstrass_075,Rough,100,1.0,200,local_linear,NO CLEAR WINNER
+weierstrass_075,Rough,500,0.25,200,smoothing_spline,smoothing_spline
+weierstrass_075,Rough,500,1.0,200,smoothing_spline,smoothing_spline
+weierstrass_075,Rough,2000,0.25,200,smoothing_spline,smoothing_spline
+weierstrass_075,Rough,2000,1.0,200,smoothing_spline,smoothing_spline

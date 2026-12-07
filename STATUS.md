@@ -3,11 +3,14 @@
 | Stage | Status |
 |---|---|
 | Repository and protocol | Frozen in commit d2cd0d2 before the main run |
-| Implementation and gallery | All 25 functions, ten competitors, mean baseline, and independent data streams implemented |
-| Automated validation | 57 tests passed in the locked environment before the pilot |
-| Pilot | 30 scenarios, 60 paired repetitions, 660 method rows, and zero failures. Eight saved-seed replays matched every stored field |
-| Main simulation | Starting 3,000 atomic batches on four workers, with 200 repetitions per scenario |
-| Analysis and report | Statistical pipeline validated on a synthetic full-size fixture. PDF integration and layout checks under way |
-| Final audit and GitHub push | Pending |
+| Implementation and gallery | All 25 functions, ten competitors, diagnostic mean, and independent data streams implemented and documented |
+| Automated validation | 57 tests passed before the first pilot. The final suite has 64 passing tests, including five high-precision close-knot spline cases |
+| Pilot | Both implementations covered 30 scenarios, 60 paired repetitions, and 660 method rows with zero failures. Eight saved-seed replays matched all stored fields in each pilot |
+| Main simulation | Complete. All 3,000 checkpoint batches, 150 scenarios, 200 paired repetitions per scenario, and 330,000 method rows present. The final raw results have zero failures |
+| Analysis | Complete. Independently recalculated all 6,750 paired simultaneous intervals, all ranks and 150 representative fitting decisions, regional totals, and the stratified and neural comparisons |
+| Report and final rebuild | Final layout inspection and clean-archive rebuild in progress |
+| GitHub | Final push pending the report audit |
 
-The execution workspace has a four-vCPU quota and 16 GiB memory. The validated pilot completed simulation and checkpointing in 3.5 seconds, including first-batch startup. A warm one-core numerical benchmark put the estimated main compute time near ten minutes with four workers. The smoke study also completed with two workers, and the automated interrupted/resumed run produced a byte-identical raw CSV to the serial run. The pilot served as a correctness and operational check. No scientific hyperparameters changed and no protocol deviations were required.
+The initial main pass took 742 seconds on four workers plus consolidation. A near-coincident training pair revealed cancellation in the spline GCV trace calculation. The numerical replacement reran all 30,000 spline rows using the original seed streams in 125 seconds plus consolidation. The four original failures and one changed grid choice among previously finite fits are documented in `results/run_manifest.json`. All 300,000 other rows remained identical. The scientific protocol, estimator, and tuning grid stayed fixed.
+
+The final raw audit found no missing or duplicate keys, nonfinite losses, or failures. Every saved field matched in eight randomly selected replayed repetitions. The smoke workflow and interrupted/resumed serial-equivalence validation passed.
