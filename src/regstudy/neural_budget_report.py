@@ -333,7 +333,7 @@ def _head_to_head(fig, summary):
         sizes = [f"{n:,}" for n in spline_by_n.level]
         differences = [_signed(value) for value in spline_by_n.mean_difference]
         _paragraph(fig, f"Expanded fixed minus spline was {differences[0]} at n = {sizes[0]}, {differences[1]} "
-                   f"at n = {sizes[1]} and {differences[2]} at n = {sizes[2]}.", .451, size=8.4)
+                   f"at n = {sizes[1]} and {differences[2]} at n = {sizes[2]}.", .451, width=115, size=8.4)
 
     _label(fig, "Scenario decisions with multiplicity control", .411)
     rows = [(label, str(int(row.negative_clear)), str(int(row.positive_clear)), str(int(row.unresolved)))
