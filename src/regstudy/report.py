@@ -160,6 +160,10 @@ def _cover(fig, data, test_size):
     difference = data["neural_stopping"].query("stratum == 'overall'").iloc[0]
     _paragraph(fig, f"The neural early-minus-fixed mean test MSE was {_signed(difference.mean_difference)} "
                f"(95% CI {_effect_interval(difference)}), averaging equally across scenarios.", .418)
+    magnitude = data["rank_summary"].query("stratum == 'overall'").sort_values("mean_excess_mse").iloc[0]
+    _paragraph(fig, f"{_name(magnitude.method)} had the smallest average excess MSE "
+               f"({_format_number(magnitude.mean_excess_mse)}) relative to the numerical leader in each scenario.",
+               .368)
 
     _label(fig, "Reading the report", .303)
     _paragraph(fig, "The design and gallery precede one-page function profiles. The final pages compare clear "
@@ -338,12 +342,15 @@ def _function_interpretation(representatives):
     return f"{sentence} There were {wins.sum()} clear wins across {len(wins)} methods."
 
 
-def _regional_leader_counts(regional):
+def _regional_leaders(regional):
     scenario = ["function", "n", "sigma"]
     eligible = regional.loc[regional.method.isin(PRIMARY_METHODS) & regional.mean_mse.notna()]
     ordered = eligible.sort_values(["mean_mse", "method"])
-    leaders = ordered.groupby([*scenario, "region"], sort=False).first()
-    distinct = leaders.groupby(level=scenario).method.nunique()
+    return ordered.groupby([*scenario, "region"], sort=False).method.first()
+
+
+def _regional_leader_counts(leaders):
+    distinct = leaders.groupby(level=["function", "n", "sigma"]).nunique()
     return int((distinct > 1).sum()), len(distinct)
 
 
@@ -366,7 +373,7 @@ def _regional_table(fig, regional, representatives, settings, regions):
             spacing = (WIDE - METHOD_COLUMN) / len(settings)
             row = means.loc[region, method, n, sigma]
             _text(fig, start + (col + .5) * spacing, y, _format_number(row.mean_mse, 4), size=7.3, ha="center")
-    changed, total = _regional_leader_counts(regional)
+    changed, total = _regional_leader_counts(_regional_leaders(regional))
     _text(fig, LEFT, .059, f"Numerical regional leaders differed across regions in {changed} of {total} scenarios.",
           size=7.2, color=MUTED)
 
@@ -398,7 +405,7 @@ def _representative_page(fig, slug, representatives, curves):
                "Clear winner status comes from simultaneous paired comparisons within the scenario.", .250)
 
 
-def _ranking_page(fig, rank_summary, representatives):
+def _ranking_page(fig, rank_summary, representatives, *, spline_corrected=False):
     _heading(fig, "Clear placements")
     overall = rank_summary.query("stratum == 'overall'").set_index("method").loc[list(PRIMARY_METHODS)]
     unresolved = len(representatives) - int(representatives.clear_winner.sum())
@@ -440,6 +447,20 @@ def _ranking_page(fig, rank_summary, representatives):
             _text(fig, left + .007, y, _name(method), size=8)
             _text(fig, left + .264, y, _format_number(row.mean_excess_mse), size=8, ha="right")
             _text(fig, left + .386, y, f"{100 * (row.mean_ratio_to_best - 1):.1f}%", size=8, ha="right")
+
+    if spline_corrected:
+        sample_sizes = rank_summary.query("stratum == 'n'").copy()
+        sample_sizes["size"] = sample_sizes.level.astype(int)
+        smallest, second = sorted(sample_sizes["size"].unique())[:2]
+        at_smallest = sample_sizes.loc[sample_sizes["size"].eq(smallest)].set_index("method")
+        spline = at_smallest.loc["smoothing_spline", "mean_excess_mse"]
+        local = at_smallest.loc["local_linear", "mean_excess_mse"]
+        spline_wins = int(overall.loc["smoothing_spline", "clear_first"])
+        spline_small_wins = int(at_smallest.loc["smoothing_spline", "clear_first"])
+        _paragraph(fig, f"The spline recorded {spline_wins - spline_small_wins} of its {spline_wins} clear "
+                   f"firsts at n ≥ {second:,}. At n = {smallest:,}, rare large spline losses raised its "
+                   f"average excess MSE to {spline:.3f}. Local linear averaged {local:.3f} excess MSE "
+                   "at the same sample size.", .105, size=8.6)
 
 
 def _stratified_page(fig, rank_summary, family_balanced):
@@ -527,7 +548,15 @@ def _neural_page(fig, neural, checkpoints):
     family_rows = neural.query("stratum == 'family'")
     early = family_rows.loc[family_rows.ci_high < 0, "level"].tolist()
     fixed = family_rows.loc[family_rows.ci_low > 0, "level"].tolist()
-    if early or fixed:
+    size_rows = neural.query("stratum == 'n'").sort_values("level", key=lambda values: values.astype(float))
+    if len(fixed) == len(family_rows):
+        text = f"The family intervals favoured fixed stopping in all {len(fixed)} families."
+        if len(size_rows) > 1:
+            first, last = size_rows.iloc[0], size_rows.iloc[-1]
+            text += (f" The early-minus-fixed gap was {_signed(first.mean_difference)} at {_level_name('n', first.level)}"
+                     f" and {_signed(last.mean_difference)} at {_level_name('n', last.level)}.")
+        _paragraph(fig, text, .235, size=8.6)
+    elif early or fixed:
         statements = []
         if early:
             statements.append("Family intervals favoured early stopping for " + ", ".join(early) + ".")
@@ -560,8 +589,13 @@ def _close(fig, data, config_label, *, spline_corrected=False):
                f"{_name(balanced_winner.method)} had the smallest average excess "
                f"({_format_number(balanced_winner.mean_excess_mse)}).", .801)
     significant = int(reps.clear_winner.sum())
+    shortest = int(reps.n.min())
+    noisiest = float(reps.sigma.max())
+    small_and_noisy = reps.query("n == @shortest and sigma == @noisiest")
+    unresolved = int((~small_and_noisy.clear_winner).sum())
     _paragraph(fig, f"The paired intervals supported clear first place in {significant} of {len(reps)} scenarios. "
-               "The individual profiles show where the conclusions depend on signal shape, sample size and noise.", .731)
+               f"At n = {shortest} and σ = {noisiest:g}, {unresolved} of {len(small_and_noisy)} "
+               "scenarios had no clear winner.", .731)
 
     hetero = data["rank_summary"].query("stratum == 'family' and level == 'Heterogeneous'")
     if not hetero.empty:
@@ -572,11 +606,18 @@ def _close(fig, data, config_label, *, spline_corrected=False):
         _paragraph(fig, f"For the heterogeneous family, {_name(flexible_best.method)} had the smallest mean "
                    f"excess among flexible methods ({_format_number(flexible_best.mean_excess_mse)}). "
                    f"{_name(poly_best.method)} led the polynomials ({_format_number(poly_best.mean_excess_mse)}).", .678)
-    changed, diagnostic_scenarios = _regional_leader_counts(data["regional_performance"])
+    leaders = _regional_leaders(data["regional_performance"])
+    changed, diagnostic_scenarios = _regional_leader_counts(leaders)
     if diagnostic_scenarios:
-        _paragraph(fig, f"The numerical leader varied across constituent regions in {changed} of "
-                   f"{diagnostic_scenarios} scenarios with regional diagnostics. This secondary comparison "
-                   "uses the smallest observed mean MSE in each constituent region.", .607)
+        text = (f"The numerical leader varied across regions in {changed} of {diagnostic_scenarios} "
+                "scenarios with regional diagnostics.")
+        hybrid = leaders.reset_index().query("function == 'linear_to_rough' and n >= 500")
+        rough_leaders = hybrid.loc[hybrid.region.eq("rough"), "method"].unique()
+        linear_leaders = hybrid.loc[hybrid.region.eq("linear"), "method"].unique()
+        if len(rough_leaders) == 1 and 0 < len(linear_leaders) <= 2 and rough_leaders[0] not in linear_leaders:
+            text += (f" At n ≥ 500 in the linear-to-rough hybrid, {_name(rough_leaders[0])} led the rough half, "
+                     f"and {' or '.join(map(_name, linear_leaders))} led the linear half.")
+        _paragraph(fig, text + " These regional comparisons are descriptive.", .607)
 
     _label(fig, "Scope and limitations", .520)
     failures = int(data["performance"].failed.sum())
@@ -653,7 +694,7 @@ def build_report(results, figures, output, *, config=None, figures_only=False):
                 number += 1
 
             fig = _page(number, "Overall comparison", draft=draft)
-            _ranking_page(fig, data["rank_summary"], representatives)
+            _ranking_page(fig, data["rank_summary"], representatives, spline_corrected=spline_corrected)
             pdf.savefig(fig)
             fig = _page(number + 1, "Stratified comparison", draft=draft)
             _stratified_page(fig, data["rank_summary"], data["family_balanced"])
