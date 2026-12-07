@@ -1,0 +1,80 @@
+{
+  "settings": 174,
+  "repetitions_per_setting": 2,
+  "test_size": 20000,
+  "independent_data_blocks": 12,
+  "method_rows": {
+    "smoothing_spline": 348,
+    "random_forest": 348,
+    "neural_fixed": 348
+  },
+  "total_rows": 1044,
+  "recorded_failures": {},
+  "raw_sha256": "ddf012ae7fc39a2b9275f086a1f88d7e505f46e552ab7d2001f2ba60e152e6c6",
+  "exact_replays": [
+    {
+      "shape": "linear",
+      "layout": "switching",
+      "d": 3,
+      "n": 500,
+      "sigma": 0.25,
+      "repetition": 0
+    },
+    {
+      "shape": "weierstrass_050",
+      "layout": "switching",
+      "d": 2,
+      "n": 100,
+      "sigma": 1.0,
+      "repetition": 0
+    },
+    {
+      "shape": "weierstrass_050",
+      "layout": "switching",
+      "d": 3,
+      "n": 100,
+      "sigma": 1.0,
+      "repetition": 0
+    },
+    {
+      "shape": "weierstrass_050",
+      "layout": "fixed",
+      "d": 2,
+      "n": 500,
+      "sigma": 1.0,
+      "repetition": 1
+    },
+    {
+      "shape": "blocks",
+      "layout": "switching",
+      "d": 3,
+      "n": 500,
+      "sigma": 1.0,
+      "repetition": 1
+    },
+    {
+      "shape": "linear",
+      "layout": "switching",
+      "d": 2,
+      "n": 2000,
+      "sigma": 1.0,
+      "repetition": 1
+    },
+    {
+      "shape": "weierstrass_050",
+      "layout": "stable",
+      "d": 2,
+      "n": 2000,
+      "sigma": 1.0,
+      "repetition": 1
+    },
+    {
+      "shape": "linear",
+      "layout": "switching",
+      "d": 3,
+      "n": 2000,
+      "sigma": 1.0,
+      "repetition": 1
+    }
+  ]
+}
