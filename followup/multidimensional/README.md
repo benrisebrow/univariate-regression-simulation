@@ -22,7 +22,7 @@ uv run --locked python -m regstudy.multidim_analysis
 uv run --locked python -m regstudy.multidim_report
 ```
 
-The main runner reuses validated checkpoints. Its manifest checks the configuration and scientific source hashes. For a separate run, pass a fresh `--output` directory to the simulator, pass it as `--results` to the audit, and pass its raw filename to the analysis with `--raw`. The shipped raw file permits rebuilding the analyses and report without fitting the full study again. The audit also replays eight reproducibly selected paired cases.
+The main runner reuses validated checkpoints. Its manifest checks the configuration and scientific source hashes. For a separate run, pass a fresh `--output` directory to the simulator, pass it as `--results` to the audit, and pass its raw filename and output directory to analysis with `--raw` and `--output`. Pass that directory to the report with `--results` and choose a new PDF path with `--output`. The shipped raw file permits rebuilding the analyses and report without fitting the full study again. The audit also replays eight reproducibly selected paired cases.
 
 ## Results
 

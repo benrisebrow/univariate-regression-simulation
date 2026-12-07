@@ -279,14 +279,14 @@ def _switching(fig, summary):
         _paragraph(fig, f"At d = 5, costs from n = 100 to 2,000 were {effects[0]} for spline, {effects[1]} for forest "
                    f"and {effects[2]} for neural net.", .477, size=8.1)
 
-    _label(fig, "Paired difference of switching costs", .442)
+    _label(fig, "Paired difference of switching costs", .427)
     rows = []
     for contrast, d in CLEAN_SWITCH.items():
         for left, right, row in _method_combinations(summary, contrast):
             rows.append((f"d = {d}", f"{METHOD_NAMES[left]} − {METHOD_NAMES[right]}", _delta(row),
                          "—" if row is None else _effect_interval(row)))
     _table(fig, ("Dimension", "First method − second", "Cost difference", "95% CI"),
-           (.093, .267, .657, .903), rows, top=.402, spacing=.033, left_columns=(0, 1))
+           (.093, .267, .657, .903), rows, top=.387, spacing=.033, left_columns=(0, 1))
     _paragraph(fig, "The lower table subtracts the second method's within-repetition switching cost from the "
                "first method's cost. Its interval accounts for the shared observations used by both methods and "
                "both layouts.", .139, size=8.5)
@@ -408,16 +408,30 @@ def _close(fig, data):
         _paragraph(fig, f"At d = 5, the pooled-interior switching cost was {_delta(switch[0])} for spline, "
                    f"{_delta(switch[1])} for forest and {_delta(switch[2])} for the neural net. These effects "
                    "measure adaptation inside the regions separately from the effect in the boundary band.", .711)
+    boundary = [_contrast(summary, "switching_vs_stable_d5", method, metric="boundary_minus_interior")
+                for method in METHODS]
+    if all(row is not None for row in boundary):
+        larger = [METHOD_NAMES[method] for method, row in zip(METHODS, boundary, strict=True) if row.ci_low > 0]
+        smaller = [METHOD_NAMES[method] for method, row in zip(METHODS, boundary, strict=True) if row.ci_high < 0]
+        if larger and smaller:
+            evidence = f"The band cost was greater for {', '.join(larger)} and smaller for {', '.join(smaller)}."
+        elif larger:
+            evidence = f"A higher band cost than pooled-interior cost was supported for {', '.join(larger)}."
+        elif smaller:
+            evidence = f"A lower band cost than pooled-interior cost was supported for {', '.join(smaller)}."
+        else:
+            evidence = "At d = 5, all band-minus-interior intervals included zero."
+        _paragraph(fig, evidence, .646, size=8.5)
 
-    _label(fig, "Spline effective degrees of freedom", .621)
+    _label(fig, "Spline effective degrees of freedom", .595)
     diag = data["spline_diagnostics"].query("stratum == 'd'").sort_values("level", key=lambda values: values.astype(float))
     rows = [(f"d = {float(row.level):g}", _format_number(row.mean_edf, 2), _format_number(row.median_edf, 2),
              _format_number(row.mean_basis_limit, 1), _percent(100 * row.near_basis_fraction))
             for row in diag.itertuples(index=False)]
     _table(fig, ("Dimension", "Mean EDF", "Median EDF", "Mean basis limit", "Near basis limit"),
-           (.093, .376, .529, .713, .903), rows, top=.579, spacing=.035)
+           (.093, .376, .529, .713, .903), rows, top=.554, spacing=.035)
     _paragraph(fig, "Near the basis limit means EDF at least 90% of the nominal basis dimension. The full EDF "
-               "diagnostics can be stratified by layout, curve, training size and noise.", .424, size=8.5)
+               "diagnostics can be stratified by layout, curve, training size and noise.", .411, size=8.5)
 
     _label(fig, "Scope and exact replay", .359)
     failed = int(data["performance"].failed.sum())
@@ -429,8 +443,8 @@ def _close(fig, data):
     if "extreme_count" in data["performance"]:
         extremes = int(data["performance"].extreme_count.sum())
         largest = data["performance"].maximum_mse.max()
-        _paragraph(fig, f"The analysis includes all finite successful losses. There were {extremes:,} method rows "
-                   f"with MSE at least 10. The largest finite MSE was {_format_number(largest, 3)}.", .188, size=8.5)
+        _paragraph(fig, f"Of all successful fits, {extremes:,} had MSE ≥ 10. The largest finite MSE was "
+                   f"{_format_number(largest, 3)}.", .188, size=8.5)
     _paragraph(fig, "PROTOCOL.md defines the functions, estimators and inference. README.md documents the locked "
                "environment, resume commands, raw and aggregate outputs, paired audits and PDF rebuild. The saved "
                "data expose every scenario’s comparison and uncertainty.", .128)
