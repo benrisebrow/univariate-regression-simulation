@@ -1,0 +1,10 @@
+{
+  "master_seed": 20261207,
+  "namespace": 4,
+  "shapes": ["linear", "blocks", "weierstrass_050"],
+  "dimensions": [2, 3, 5],
+  "sample_sizes": [100, 500, 2000],
+  "noise_levels": [0.25, 1.0],
+  "repetitions": 2,
+  "test_size": 20000
+}

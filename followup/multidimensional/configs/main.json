@@ -1,0 +1,10 @@
+{
+  "master_seed": 20261207,
+  "namespace": 3,
+  "shapes": ["linear", "sigmoid", "sine_high", "blocks", "cusp_sharp", "weierstrass_050"],
+  "dimensions": [2, 3, 5],
+  "sample_sizes": [100, 500, 2000],
+  "noise_levels": [0.25, 1.0],
+  "repetitions": 200,
+  "test_size": 20000
+}
