@@ -1,0 +1,113 @@
+shape,orientation,d,n,sigma,paired,lowest_mean_method,winner,practical_winner
+jump,aligned,2,500,0.25,100,random_forest,random_forest,NO PRACTICAL WINNER
+jump,aligned,2,500,1.0,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+jump,aligned,2,2000,0.25,100,random_forest,random_forest,NO PRACTICAL WINNER
+jump,aligned,2,2000,1.0,100,neural_fixed,neural_fixed,neural_fixed
+jump,aligned,5,500,0.25,100,random_forest,random_forest,random_forest
+jump,aligned,5,500,1.0,100,random_forest,random_forest,random_forest
+jump,aligned,5,2000,0.25,100,random_forest,random_forest,random_forest
+jump,aligned,5,2000,1.0,100,random_forest,random_forest,random_forest
+jump,oblique,2,500,0.25,100,neural_fixed,neural_fixed,neural_fixed
+jump,oblique,2,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+jump,oblique,2,2000,0.25,100,neural_fixed,neural_fixed,neural_fixed
+jump,oblique,2,2000,1.0,100,neural_fixed,neural_fixed,neural_fixed
+jump,oblique,5,500,0.25,100,neural_fixed,neural_fixed,neural_fixed
+jump,oblique,5,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+jump,oblique,5,2000,0.25,100,neural_fixed,neural_fixed,neural_fixed
+jump,oblique,5,2000,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+jump,partial,2,500,0.25,100,neural_fixed,neural_fixed,neural_fixed
+jump,partial,2,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+jump,partial,2,2000,0.25,100,neural_fixed,neural_fixed,neural_fixed
+jump,partial,2,2000,1.0,100,neural_fixed,neural_fixed,neural_fixed
+jump,partial,5,500,0.25,100,neural_fixed,neural_fixed,neural_fixed
+jump,partial,5,500,1.0,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+jump,partial,5,2000,0.25,100,neural_fixed,neural_fixed,neural_fixed
+jump,partial,5,2000,1.0,100,random_forest,random_forest,NO PRACTICAL WINNER
+quadrants,aligned,2,500,0.25,100,random_forest,random_forest,random_forest
+quadrants,aligned,2,500,1.0,100,random_forest,random_forest,random_forest
+quadrants,aligned,2,2000,0.25,100,random_forest,random_forest,random_forest
+quadrants,aligned,2,2000,1.0,100,neural_fixed,neural_fixed,neural_fixed
+quadrants,aligned,5,500,0.25,100,random_forest,random_forest,random_forest
+quadrants,aligned,5,500,1.0,100,random_forest,random_forest,random_forest
+quadrants,aligned,5,2000,0.25,100,random_forest,random_forest,random_forest
+quadrants,aligned,5,2000,1.0,100,random_forest,random_forest,random_forest
+quadrants,oblique,2,500,0.25,100,neural_fixed,neural_fixed,neural_fixed
+quadrants,oblique,2,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+quadrants,oblique,2,2000,0.25,100,neural_fixed,neural_fixed,neural_fixed
+quadrants,oblique,2,2000,1.0,100,neural_fixed,neural_fixed,neural_fixed
+quadrants,oblique,5,500,0.25,100,neural_fixed,neural_fixed,neural_fixed
+quadrants,oblique,5,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+quadrants,oblique,5,2000,0.25,100,neural_fixed,neural_fixed,neural_fixed
+quadrants,oblique,5,2000,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+radial_gaussian,invariant,2,500,0.25,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+radial_gaussian,invariant,2,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+radial_gaussian,invariant,2,2000,0.25,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+radial_gaussian,invariant,2,2000,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+radial_gaussian,invariant,5,500,0.25,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+radial_gaussian,invariant,5,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+radial_gaussian,invariant,5,2000,0.25,100,neural_fixed,neural_fixed,neural_fixed
+radial_gaussian,invariant,5,2000,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+sharp_transition,aligned,2,500,0.25,100,random_forest,random_forest,NO PRACTICAL WINNER
+sharp_transition,aligned,2,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+sharp_transition,aligned,2,2000,0.25,100,neural_fixed,neural_fixed,NO PRACTICAL WINNER
+sharp_transition,aligned,2,2000,1.0,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+sharp_transition,aligned,5,500,0.25,100,random_forest,random_forest,random_forest
+sharp_transition,aligned,5,500,1.0,100,random_forest,random_forest,random_forest
+sharp_transition,aligned,5,2000,0.25,100,random_forest,random_forest,NO PRACTICAL WINNER
+sharp_transition,aligned,5,2000,1.0,100,random_forest,random_forest,random_forest
+sharp_transition,oblique,2,500,0.25,100,neural_fixed,neural_fixed,NO PRACTICAL WINNER
+sharp_transition,oblique,2,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+sharp_transition,oblique,2,2000,0.25,100,neural_fixed,neural_fixed,NO PRACTICAL WINNER
+sharp_transition,oblique,2,2000,1.0,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+sharp_transition,oblique,5,500,0.25,100,neural_fixed,neural_fixed,neural_fixed
+sharp_transition,oblique,5,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+sharp_transition,oblique,5,2000,0.25,100,neural_fixed,neural_fixed,neural_fixed
+sharp_transition,oblique,5,2000,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+sharp_transition,partial,2,500,0.25,100,neural_fixed,neural_fixed,NO PRACTICAL WINNER
+sharp_transition,partial,2,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+sharp_transition,partial,2,2000,0.25,100,neural_fixed,neural_fixed,NO PRACTICAL WINNER
+sharp_transition,partial,2,2000,1.0,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+sharp_transition,partial,5,500,0.25,100,neural_fixed,neural_fixed,neural_fixed
+sharp_transition,partial,5,500,1.0,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+sharp_transition,partial,5,2000,0.25,100,neural_fixed,neural_fixed,neural_fixed
+sharp_transition,partial,5,2000,1.0,100,random_forest,NO CLEAR WINNER,NO PRACTICAL WINNER
+smooth_transition,aligned,2,500,0.25,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+smooth_transition,aligned,2,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+smooth_transition,aligned,2,2000,0.25,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+smooth_transition,aligned,2,2000,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+smooth_transition,aligned,5,500,0.25,100,random_forest,random_forest,NO PRACTICAL WINNER
+smooth_transition,aligned,5,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+smooth_transition,aligned,5,2000,0.25,100,random_forest,random_forest,NO PRACTICAL WINNER
+smooth_transition,aligned,5,2000,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+smooth_transition,oblique,2,500,0.25,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+smooth_transition,oblique,2,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+smooth_transition,oblique,2,2000,0.25,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+smooth_transition,oblique,2,2000,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+smooth_transition,oblique,5,500,0.25,100,smoothing_spline,smoothing_spline,smoothing_spline
+smooth_transition,oblique,5,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+smooth_transition,oblique,5,2000,0.25,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+smooth_transition,oblique,5,2000,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+smooth_transition,partial,2,500,0.25,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+smooth_transition,partial,2,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+smooth_transition,partial,2,2000,0.25,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+smooth_transition,partial,2,2000,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+smooth_transition,partial,5,500,0.25,100,smoothing_spline,smoothing_spline,smoothing_spline
+smooth_transition,partial,5,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+smooth_transition,partial,5,2000,0.25,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+smooth_transition,partial,5,2000,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+two_ridges,aligned,2,500,0.25,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+two_ridges,aligned,2,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+two_ridges,aligned,2,2000,0.25,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+two_ridges,aligned,2,2000,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+two_ridges,aligned,5,500,0.25,100,random_forest,random_forest,NO PRACTICAL WINNER
+two_ridges,aligned,5,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+two_ridges,aligned,5,2000,0.25,100,random_forest,random_forest,NO PRACTICAL WINNER
+two_ridges,aligned,5,2000,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+two_ridges,oblique,2,500,0.25,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+two_ridges,oblique,2,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+two_ridges,oblique,2,2000,0.25,100,smoothing_spline,smoothing_spline,NO PRACTICAL WINNER
+two_ridges,oblique,2,2000,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+two_ridges,oblique,5,500,0.25,100,smoothing_spline,smoothing_spline,smoothing_spline
+two_ridges,oblique,5,500,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline
+two_ridges,oblique,5,2000,0.25,100,neural_fixed,neural_fixed,NO PRACTICAL WINNER
+two_ridges,oblique,5,2000,1.0,100,smoothing_spline,smoothing_spline,smoothing_spline

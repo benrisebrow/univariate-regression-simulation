@@ -6,6 +6,22 @@ The 112 settings use dimensions 2 and 5, 500 or 2,000 training rows, noise SD 0.
 
 [Table-based report](report.pdf) · [Registered protocol](PROTOCOL.md) · [Run status](STATUS.md)
 
+## What the experiment found
+
+- **Spline.** It led in 22 of 24 broad transitions, 13 of 16 smooth two-ridge settings, and seven of eight radial Gaussian settings. At the higher noise level it led in 42 of 56 settings.
+- **Forest.** It led in 13 of 16 aligned jump and quadrant settings. Across the matched transitions, partial and full rotation increased its mean test MSE by 0.0720 and 0.0980, respectively.
+- **Neural network.** It led in 10 of 16 fully rotated jump and quadrant settings and in none of the 24 broad transitions. It led in 23 settings at lower noise and five at higher noise. Giving it the full training sample in eight checks reduced its own mean test MSE by 0.0467, or 6.0%, and preserved the lowest-MSE method in each check.
+
+The following examples all use five dimensions, 500 training observations and noise SD 0.25. Entries are mean noisy test MSE. Each bold value has a supported lead of more than 0.02 over both competitors. Within each rotation pair, the responses are identical and only the input axes change. The jump and broad transition share the same threshold and direction in their rotated presentations.
+
+| Signal | Spline | Forest | Neural network |
+|---|---:|---:|---:|
+| Aligned jump | 0.3309 | **0.0728** | 0.3189 |
+| Rotated jump | 0.3309 | 0.4099 | **0.2677** |
+| Rotated broad transition | **0.0776** | 0.1828 | 0.1481 |
+| Aligned quadrants | 0.5535 | **0.1738** | 0.5289 |
+| Rotated quadrants | 0.5535 | 0.6515 | **0.4985** |
+
 ## Reproduce the study
 
 Run from the repository root.

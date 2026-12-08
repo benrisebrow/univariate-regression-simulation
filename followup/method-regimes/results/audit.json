@@ -1,0 +1,109 @@
+{
+  "settings": 112,
+  "repetitions_per_setting": 100,
+  "test_size": 20000,
+  "independent_data_blocks": 200,
+  "method_rows": {
+    "smoothing_spline": 11200,
+    "random_forest": 11200,
+    "neural_fixed": 11200,
+    "neural_full": 800
+  },
+  "primary_rows": 33600,
+  "sensitivity_rows": 800,
+  "recorded_failures": {},
+  "raw_sha256": "426082ca26b8aaa8db172bd73ceaf8b98d699a9e8b9359e3f9780fd70799d742",
+  "sensitivity_sha256": "fbee8206c3475f0f0f4d62b4f40f6c99138565301a1b2ba0441ce45e674e39a3",
+  "exact_replays": [
+    {
+      "d": 5,
+      "n": 500,
+      "sigma": 1.0,
+      "repetition": 0,
+      "shape": "quadrants",
+      "orientation": "oblique",
+      "sensitivity": false
+    },
+    {
+      "d": 5,
+      "n": 2000,
+      "sigma": 1.0,
+      "repetition": 5,
+      "shape": "two_ridges",
+      "orientation": "aligned",
+      "sensitivity": false
+    },
+    {
+      "d": 5,
+      "n": 2000,
+      "sigma": 1.0,
+      "repetition": 30,
+      "shape": "two_ridges",
+      "orientation": "oblique",
+      "sensitivity": false
+    },
+    {
+      "d": 5,
+      "n": 2000,
+      "sigma": 0.25,
+      "repetition": 31,
+      "shape": "sharp_transition",
+      "orientation": "partial",
+      "sensitivity": false
+    },
+    {
+      "d": 5,
+      "n": 2000,
+      "sigma": 0.25,
+      "repetition": 58,
+      "shape": "smooth_transition",
+      "orientation": "oblique",
+      "sensitivity": false
+    },
+    {
+      "d": 5,
+      "n": 2000,
+      "sigma": 1.0,
+      "repetition": 70,
+      "shape": "two_ridges",
+      "orientation": "aligned",
+      "sensitivity": false
+    },
+    {
+      "d": 2,
+      "n": 500,
+      "sigma": 0.25,
+      "repetition": 79,
+      "shape": "sharp_transition",
+      "orientation": "oblique",
+      "sensitivity": false
+    },
+    {
+      "d": 5,
+      "n": 500,
+      "sigma": 0.25,
+      "repetition": 85,
+      "shape": "two_ridges",
+      "orientation": "oblique",
+      "sensitivity": false
+    },
+    {
+      "d": 5,
+      "n": 2000,
+      "sigma": 1.0,
+      "repetition": 6,
+      "shape": "radial_gaussian",
+      "orientation": "invariant",
+      "sensitivity": true
+    },
+    {
+      "d": 5,
+      "n": 2000,
+      "sigma": 1.0,
+      "repetition": 29,
+      "shape": "smooth_transition",
+      "orientation": "oblique",
+      "sensitivity": true
+    }
+  ]
+}
