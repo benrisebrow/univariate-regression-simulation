@@ -12,6 +12,8 @@ The [multidimensional follow-up](followup/multidimensional/README.md) compares t
 
 The [oblique-signal follow-up](followup/oblique-signals/README.md) tests the same three methods on aligned and rotated projections with identical responses. [Text-and-table report](followup/oblique-signals/report.pdf)
 
+The [method-regimes study](followup/method-regimes/README.md) varies transition sharpness and orientation, checks several additional signal families, and tests whether giving the network every training row changes the comparisons. [Text-and-table report](followup/method-regimes/report.pdf)
+
 ## Install and test
 
 The commands below use a POSIX shell and [uv](https://docs.astral.sh/uv/). The reference run used Linux and CPython 3.12.14. The Python version is in `.python-version` and `uv.lock` pins the transitive environment. Run from the repository root.
